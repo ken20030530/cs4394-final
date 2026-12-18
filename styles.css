@@ -702,6 +702,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 6px;
 }
 .weak-badge {
@@ -712,6 +713,8 @@ body {
   padding: 2px 9px;
   border-radius: 999px;
   white-space: nowrap;
+  align-self: flex-start;
+  flex-shrink: 0;
 }
 /* Cram Highlighter & Structured Q&A */
 .cram-points {

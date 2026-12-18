@@ -356,7 +356,7 @@ window.CRAM_PLAYBOOK = [
       },
       {
         label: "Logging, Auditing, Security Policy & Log Types",
-        en: "==Logging== records events (==System, Network, Application, Database: Who, When, What==) — logs must ==NOT be editable by users==. ==Auditing== analyzes logs. ==Security Policy== defines allowed vs. forbidden actions. ==Logger== records → ==Analyzer== spots patterns → ==Notifier== alerts ==admins==."
+        en: "==Logging== records events (==System, Network, Application, Database: Who, When, What==) — logs must ==NOT be editable by users==. ==Auditing== analyzes logs to ==check security state==, ==verify controls work==, and ==deter attacks==. ==Security Policy== defines allowed vs. forbidden actions. ==Logger== records → ==Analyzer== spots patterns → ==Notifier== alerts ==admins==."
       }
     ],
     skip: "Base-Rate Fallacy 數學計算、Windows 5 種 Event Log 細節、Audit Browser 工具細名。",
@@ -388,8 +388,8 @@ window.CRAM_PLAYBOOK = [
     icon: "⚖️",
     points: [
       {
-        label: "Belmont 3 原則 & Honeypot Ethics",
-        en: "==Respect for Persons== (consent) · ==Beneficence== (do no harm; max benefit/min risk) · ==Distributive Justice== (fair selection). ==Honeypot== = decoy trap to monitor attackers; blocking all outbound traffic avoids harm to others but makes it useless."
+        label: "Belmont 3 原則, Honeypot & Schneier vs. Ranum",
+        en: "==Respect for Persons== (consent) · ==Beneficence== (max benefit/min risk) · ==Distributive Justice== (fair selection). ==Honeypot== = decoy trap to monitor attackers (blocking all traffic avoids harm but makes it useless). Disclosure debate: ==Bruce Schneier== (exposing flaws creates risk ==but shows true security quality==) vs. ==Marcus Ranum== (biggest mistake is assuming ==exposing the problem helps==)."
       },
       {
         label: "Responsible Disclosure 7 步驟 & Cybercrime 3 類",
@@ -398,6 +398,10 @@ window.CRAM_PLAYBOOK = [
       {
         label: "Anonymization vs. Pseudonymization & HK ETO",
         en: "==Anonymization== = permanent removal (stronger, ==OUTSIDE GDPR==). ==Pseudonymization== = replaceable ID (==WITHIN GDPR==). ==HK Electronic Transactions Ordinance (HK ETO)== gives digital records/signatures the ==same legal status as paper== when ==within validity + Recognized CA + not revoked/suspended==."
+      },
+      {
+        label: "GDPR Scope & 3 Principles vs. HK PDPO",
+        en: "GDPR applies to ==EU orgs or outside orgs serving/monitoring EU residents== (and ==separates sensitive data==); 3 key principles = ==Purpose limitation, Data minimization, Limit retention==. PDPO applies ==in or from Hong Kong== with ==NO separate sensitive-data category==."
       },
       {
         label: "EU GDPR vs. HK PDPO (嚴格全強制 vs. 多為建議)",
@@ -414,9 +418,9 @@ window.CRAM_PLAYBOOK = [
       },
       {
         weak: true,
-        q: "Example 2 (Week 11 必考對比): Compare EU GDPR vs HK PDPO on Consent, Breach Notification, and Data Subject Rights.",
-        ans: "• Consent: GDPR requires clear consent upfront; PDPO only requires consent when using data for a new purpose.\n• Breach Notification: GDPR makes reporting mandatory; PDPO has no mandatory rule (recommended only).\n• Rights: GDPR grants erasure ('right to be forgotten') and data portability; PDPO has neither—only data access, correction, and direct-marketing opt-out.",
-        note: "🚨 弱項提醒：PDPO 的 Rights 別只寫 no，要寫出有 access/correction 與 direct-marketing opt-out！"
+        q: "Example 2 (Week 11 必考對比 — 4 大面向): Compare EU GDPR vs HK PDPO on Accountability & Governance, Consent, Breach Notification, and Data Subject Rights.",
+        ans: "• Accountability & Governance: GDPR makes accountability, DPO (Data Protection Officer), and DPIA (Data Protection Impact Assessment) mandatory; PDPO does not explicitly require them (recommended good practice only).\n• Consent: GDPR requires clear consent upfront; PDPO only requires consent when using data for a new purpose.\n• Breach Notification: GDPR makes reporting mandatory; PDPO has no mandatory rule (recommended only).\n• Rights: GDPR grants erasure ('right to be forgotten') and data portability; PDPO has neither—only data access, correction, and direct-marketing opt-out.",
+        note: "🚨 弱項提醒：考試有這 4 大面向（Accountability、Consent、Breach、Rights）別漏第一個！PDPO 的 Rights 要寫出有 access/correction 與 direct-marketing opt-out！"
       },
       {
         weak: false,
