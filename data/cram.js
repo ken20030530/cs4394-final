@@ -31,7 +31,7 @@ window.CRAM_PLAYBOOK = [
       },
       {
         label: "ALE & Safeguard Value (帶計算機！)",
-        en: "==SLE== = Asset Value × EF. ==ALE== = SLE × ARO (times/year). ==Safeguard Value== = ALE_before − ALE_after − Cost (if ==> 0==, worth buying)."
+        en: "==Single Loss Expectancy (SLE)== = Asset Value × Exposure Factor (EF). ==Annualized Loss Expectancy (ALE)== = SLE × Annualized Rate of Occurrence (ARO, times/yr). ==Safeguard Value== = ALE_before − ALE_after − Cost (if ==> 0==, worth buying)."
       },
       {
         label: "4 種 Risk Strategies",
@@ -72,14 +72,14 @@ window.CRAM_PLAYBOOK = [
     points: [
       {
         label: "Metapolicy vs. Policy",
-        en: "==Metapolicy== = ==what & why== (high-level goal, e.g., CIA). ==Policy== = ==how== (specific rules/tools like BLP or firewalls)."
+        en: "==Metapolicy== = ==what & why== (high-level goal, e.g., Confidentiality, Integrity, Availability / CIA). ==Policy== = ==how== (rules/tools like ==Bell-LaPadula (BLP)== or firewalls)."
       },
       {
         label: "Dominates (≥) & Incomparable",
         en: "(L1, S1) ==dominates== (L2, S2) iff ==L1 ≥ L2== AND ==S1 ⊇ S2==. If neither wins both, they are ==incomparable==."
       },
       {
-        label: "BLP (保護 Confidentiality，資料只往上流 ⬆️)",
+        label: "Bell-LaPadula (BLP) (保護 Confidentiality，資料只往上流 ⬆️)",
         en: "==Simple Security Property==: ==No Read Up== (Subject ≥ Object to read). ==*-Property==: ==No Write Down== (Object ≥ Subject to write). Equal labels = ==RW==."
       },
       {
@@ -87,8 +87,8 @@ window.CRAM_PLAYBOOK = [
         en: "==Strong Tranquility==: labels ==never change==. ==Weak Tranquility==: labels can change ==only if no information leaks== (policy not violated)."
       },
       {
-        label: "MAC vs. DAC",
-        en: "==MAC== (like BLP): system rules that normal users ==cannot change==. ==DAC== (like OS files): owners can change permissions."
+        label: "MAC vs. DAC (控制權誰決定？)",
+        en: "==Mandatory Access Control (MAC)== (like BLP): system-enforced rules that normal users ==cannot change==. ==Discretionary Access Control (DAC)== (like OS files): file owners can change permissions."
       }
     ],
     skip: "Anne & Bill 抄作業故事、Eisenhower 1943 辦公室故事細節、年份 1973–75。",
@@ -128,8 +128,8 @@ window.CRAM_PLAYBOOK = [
         en: "==Storage Channel==: modifies a ==shared object attribute== (e.g., file existence/size). ==Timing Channel==: changes ==response time / CPU duration== using a clock (no stored data changed)."
       },
       {
-        label: "Kemmerer SRM & 3 應對方法",
-        en: "In SRM table, ==R and M in the same row== shows a potential covert channel. Fix by: 1) ==Eliminate== (deterministic fixed-timeslot scheduling), 2) ==Add noise== (delays), 3) ==Monitor== usage."
+        label: "Kemmerer Shared Resource Matrix (SRM) & 3 應對方法",
+        en: "In an SRM table, ==R (Read) and M (Modify) in the same row== shows a potential covert channel. Fix by: 1) ==Eliminate== (deterministic fixed-timeslot scheduling), 2) ==Add noise== (delays), 3) ==Monitor== usage."
       },
       {
         label: "Non-Interference (NI) Policy",
@@ -166,23 +166,23 @@ window.CRAM_PLAYBOOK = [
     points: [
       {
         label: "Biba 完整性三兄弟 (資料只能往下流 ⬇️)",
-        en: "Trust: ==Ring== (read any) > ==LWM== (read down, level drops to min) > ==Strict== (no read down). All 3 share ==No Write Up== (i(o) ≤ i(s))."
+        en: "Trust: ==Ring== (read any) > ==Low-Water Mark (LWM)== (read down, level drops to min) > ==Strict== (no read down). All 3 share ==No Write Up== (i(o) ≤ i(s))."
       },
       {
         label: "Lipner = BLP ∩ Biba Strict (合併填表)",
-        en: "Check Confidentiality (BLP) and Integrity (Biba) ==separately==, then take the ==intersection== (both must allow)."
+        en: "Check Confidentiality (Bell-LaPadula / BLP) and Integrity (Biba) ==separately==, then take the ==intersection== (both must allow)."
       },
       {
         label: "Clark-Wilson (4 Concerns + UDI/TP/CDI + C4 & E4)",
-        en: "4 Concerns: ==Authentication, Auditing, Well-formed transactions, Separation of duty==. Untrusted input = ==UDI== → validated by ==TP== → becomes ==CDI==. ==C4== = TP logs to append-only CDI. ==E4== = ==certifier cannot execute TP== (stops fraud)."
+        en: "4 Concerns: ==Authentication, Auditing, Well-formed transactions, Separation of duty==. Untrusted input = ==Unconstrained Data Item (UDI)== → validated by ==Transformation Procedure (TP)== → becomes ==Constrained Data Item (CDI)==. ==C4== = TP logs to append-only CDI. ==E4== = ==certifier cannot execute TP== (stops fraud)."
       },
       {
         label: "Chinese Wall (COI + 3 Levels + Write + Sanitization)",
         en: "Prevents ==conflicts of interest (COI)==. 3 levels: ==Objects== → ==Company Dataset CD(o)== → ==COI Class==. ==Sanitization== removes company IDs so anyone can read publicly."
       },
       {
-        label: "3 Ways to Store an ACM (矩陣太稀疏)",
-        en: "Full ACM is ==sparse== and expensive. Use: ==ACL== (with object) · ==Capabilities== (with subject) · ==On-the-fly== (rules)."
+        label: "3 Ways to Store an Access Control Matrix (ACM) (矩陣太稀疏)",
+        en: "A full ==Access Control Matrix (ACM)== is ==sparse== and expensive. Use: ==Access Control List (ACL)== (with object) · ==Capabilities== (with subject) · ==On-the-fly== (dynamic rules)."
       }
     ],
     skip: "Lipner 原論文 5×7 表格、C1–E4 全部逐條背、RBAC (Role mining) 與 CISS 醫療系統。",
@@ -201,8 +201,8 @@ window.CRAM_PLAYBOOK = [
       },
       {
         weak: false,
-        q: "Example 3 (Ex 3 Q10 同款): Why not store an explicit ACM, and name the 3 alternatives.",
-        ans: "• Why not: The matrix is sparse and too expensive to store.\n• 3 alternatives: ACL (object-centric), Capabilities (subject-centric), and On-the-fly (rules).",
+        q: "Example 3 (Ex 3 Q10 同款): Why not store an explicit Access Control Matrix (ACM), and name the 3 alternatives.",
+        ans: "• Why not: The Access Control Matrix (ACM) is sparse and too expensive to store.\n• 3 alternatives: Access Control List / ACL (object-centric), Capabilities (subject-centric), and On-the-fly (rules).",
         note: ""
       }
     ]
@@ -219,15 +219,15 @@ window.CRAM_PLAYBOOK = [
       },
       {
         label: "Symmetric vs. Asymmetric",
-        en: "==Symmetric== (same key, n(n-1)/2 P2P keys): ==very fast==, needs secret key exchange. ==Asymmetric== (PK/SK, 2n keys): slower, ==solves the key distribution problem==."
+        en: "==Symmetric== (same key, n(n-1)/2 keys): ==very fast==, needs secret key exchange. ==Asymmetric== (Public Key PK / Private Key SK, 2n keys): slower, ==solves the key distribution problem==."
       },
       {
         label: "Hash vs. MAC vs. AE (要鑰匙？保什麼？)",
-        en: "==Hash== (==NO key==): ==Integrity==. ==MAC== (secret key): ==Authentication + Integrity==. ==AE== (secret key, e.g. AES-GCM): ==Confidentiality + Integrity==."
+        en: "==Hash== (==NO key==): ==Integrity==. ==Message Authentication Code (MAC)== (secret key): ==Authentication + Integrity==. ==Authenticated Encryption (AE)== (secret key, e.g., AES-GCM): ==Confidentiality + Integrity==."
       },
       {
         label: "ORCON & TCB (Ex 4 Q1–Q3)",
-        en: "==ORCON== controls sharing after data is released (enforced by DRM). ==TCB== = hardware/firmware/software enforcing policy (keep small). ==Reference Monitor== mediates all access and cannot be bypassed."
+        en: "==Originator Controlled (ORCON)== controls sharing after data is released (enforced by Digital Rights Management / DRM). ==Trusted Computing Base (TCB)== = hardware/firmware/software enforcing policy (keep small). ==Reference Monitor== mediates all access and cannot be bypassed."
       }
     ],
     skip: "Cryptanalysis 攻擊分類、Protection Ring 0–3 細節、DRM 6 要素細名、AES 歷史與 KDF 公式。",
@@ -247,7 +247,7 @@ window.CRAM_PLAYBOOK = [
       {
         weak: true,
         q: "Example 3 (Ex 4 Q7, Q9, Q10 同款): Which functions require a key? What are the 3 hash qualities, and what do MAC vs AE provide?",
-        ans: "• Key required: Encryption, MAC, Digital Signature require keys; Hash requires NO key.\n• Hash qualities: Preimage resistance, Weak collision resistance, Strong collision resistance (Integrity).\n• MAC = Authentication + Integrity; AE = Confidentiality + Integrity.",
+        ans: "• Key required: Encryption, Message Authentication Code (MAC), Digital Signature require keys; Hash requires NO key.\n• Hash qualities: Preimage resistance, Weak collision resistance, Strong collision resistance (Integrity).\n• MAC (Message Authentication Code) = Authentication + Integrity; AE (Authenticated Encryption) = Confidentiality + Integrity.",
         note: "🚨 弱項提醒：Hash 的三個性質名稱要背熟！"
       }
     ]
@@ -263,12 +263,12 @@ window.CRAM_PLAYBOOK = [
         en: "Sign with sender's ==SK==, verify with sender's ==PK==. Gives ==Authenticity, Integrity, Non-repudiation== (NOT confidentiality)."
       },
       {
-        label: "PKI, Certificates & Chain of Trust",
-        en: "==Certificate== binds ==identity to public key==, signed by a ==CA== (verify using ==CA's PK==). ==Chain of Trust== links certs up to a trusted ==Root CA==."
+        label: "Public Key Infrastructure (PKI), Certificates & Chain of Trust",
+        en: "==Certificate== binds ==identity to public key==, signed by a ==Certificate Authority (CA)== (verify using ==CA's PK==). ==Chain of Trust== links certs up to a trusted ==Root CA==."
       },
       {
         label: "Google Cloud 4-Tier Key Hierarchy",
-        en: "Chunks ← ==DEK== (AES-256-GCM) ← ==KEK== (KMS) ← ==KMS Master Key== (Root KMS) ← ==Root KMS Master Key== (RAM P2P)."
+        en: "Data Chunks ← ==Data Encryption Key (DEK)== (AES-256-GCM) ← ==Key Encryption Key (KEK)== (Key Management Service / KMS) ← ==KMS Master Key== (Root KMS) ← ==Root KMS Master Key== (RAM P2P)."
       },
       {
         label: "Why Hierarchical + Per-Chunk DEKs?",
@@ -299,7 +299,7 @@ window.CRAM_PLAYBOOK = [
     points: [
       {
         label: "Identification vs. Authentication & Weak Passwords",
-        en: "==Identification== = claiming an ID (username). ==Authentication== = proving it (password/MFA). Weak passwords have ==low entropy==."
+        en: "==Identification== = claiming an ID (username). ==Authentication== = proving it (password / Multi-Factor Authentication, MFA). Weak passwords have ==low entropy==."
       },
       {
         label: "Biometrics Weaknesses",
@@ -310,8 +310,8 @@ window.CRAM_PLAYBOOK = [
         en: "Symmetric protocol (no PKI) using server ==S== to share session key ==K_AB==. ==T_S & L== prevent ==replay attacks==. Extended into ==MIT Kerberos== (corporate networks / Active Directory)."
       },
       {
-        label: "DoS / Gresty / SYN Flood / Speak-Up",
-        en: "Gresty: ==Consumer== (MITM) vs ==Producer== (flood). ==SYN flood== leaves ==half-open== TCP connections without ACKs. ==Speak-Up== tells good users to send MORE traffic to beat maxed-out bots."
+        label: "Denial of Service (DoS) / Gresty / SYN Flood / Speak-Up",
+        en: "Gresty: ==Consumer== (Man-in-the-Middle / MITM) vs ==Producer== (flood). ==SYN flood== leaves ==half-open== TCP connections without ACKs. ==Speak-Up== tells good users to send MORE traffic to beat maxed-out bots."
       }
     ],
     skip: "RockYou/PIN 統計數字、Kerberos 語法 user@REALM、queue 預設 8 條等數字。",
@@ -348,7 +348,7 @@ window.CRAM_PLAYBOOK = [
       },
       {
         label: "IDS vs. IPS & Errors",
-        en: "==IDS== = ==reactive== (alerts after start). ==IPS== = ==proactive== (blocks traffic). ==False Negative== (missed attack) is ==WORSE== than ==False Positive== (false alarm). ==Base-rate fallacy==: rare attacks cause most alerts to be false."
+        en: "==Intrusion Detection System (IDS)== = ==reactive== (alerts after attack starts). ==Intrusion Prevention System (IPS)== = ==proactive== (blocks traffic). ==False Negative== (missed attack) is ==WORSE== than ==False Positive== (false alarm). ==Base-rate fallacy==: rare attacks cause most alerts to be false."
       },
       {
         label: "Logging, Auditing, Policy & 3 Components",
@@ -392,12 +392,12 @@ window.CRAM_PLAYBOOK = [
         en: "7 steps: ==Latent flaw → Discovery → Notification → Validation → Resolution → Release → Follow-up==. Crime: ==Specific== (target: DDoS), ==Assisted== (tool: online Ponzi), ==Incidental== (records: PC)."
       },
       {
-        label: "Anon vs. Pseud & HK ETO",
-        en: "==Anonymization== = permanent removal (stronger, ==OUTSIDE GDPR==). ==Pseudonymization== = replaceable ID (==WITHIN GDPR==). Valid HK ETO signature: ==within validity + Recognized CA + not revoked/suspended==."
+        label: "Anonymization vs. Pseudonymization & HK ETO",
+        en: "==Anonymization== = permanent removal (stronger, ==OUTSIDE GDPR==). ==Pseudonymization== = replaceable ID (==WITHIN GDPR==). Valid ==HK Electronic Transactions Ordinance (ETO)== signature: ==within validity + Recognized CA + not revoked/suspended==."
       },
       {
-        label: "GDPR (嚴格全強制) vs. PDPO (多為建議)",
-        en: "GDPR = mandatory ==Accountability (DPO/DPIA)==, mandatory ==Consent== upfront, mandatory ==Breach notice==, rights = ==erasure & portability==. PDPO = recommended accountability, consent only for ==new purpose==, no mandatory breach notice, ==access/correction + marketing opt-out only==."
+        label: "EU GDPR vs. HK PDPO (嚴格全強制 vs. 多為建議)",
+        en: "==General Data Protection Regulation (GDPR)== = mandatory ==Accountability (DPO/DPIA)==, mandatory ==Consent== upfront, mandatory ==Breach notice==, rights = ==erasure & portability==. ==Personal Data (Privacy) Ordinance (PDPO)== = recommended accountability, consent only for ==new purpose==, no mandatory breach notice, ==access/correction + marketing opt-out only==."
       }
     ],
     skip: "California CCPA、IEEE/ACM 原文、GDPR/PDPO 生效年月日、Certification/Cross-border 細項。",
@@ -433,12 +433,12 @@ window.CRAM_PLAYBOOK = [
         en: "L1 = approved algo. L2 = ==tamper-evident== + ==role-based auth== (EAL2+). L3 = ==tamper-resistant== + ==identity-based auth== (EAL3). L4 = ==protective envelope== + ==immediate zeroing of keys== + environmental protection (EAL4+)."
       },
       {
-        label: "CC Certificate & Producer vs. Consumer",
-        en: "CC cert = ==good-faith evaluation== of claims (NOT guaranteed 100% secure). ==Producer== = evaluates & issues certs; ==Consumer== = accepts certs (does not issue)."
+        label: "Common Criteria (CC) Certificate & Producer vs. Consumer",
+        en: "==Common Criteria (CC)== cert = ==good-faith evaluation== of claims (NOT guaranteed 100% secure). ==Producer== = evaluates & issues certs; ==Consumer== = accepts certs (does not issue)."
       },
       {
         label: "PP vs. ST & EAL5–EAL7 Cutoff",
-        en: "==PP== = generic checklist for a ==product category== (firewalls). ==ST== = vendor doc for a ==specific product/TOE== (Cisco Firepower 2100). ==EAL5–7== require ==semiformal/formal methods==; 26-country mutual recognition ==stops at EAL4==."
+        en: "==Protection Profile (PP)== = generic checklist for a ==product category== (firewalls). ==Security Target (ST)== = vendor doc for a ==specific Target of Evaluation (TOE)== (Cisco Firepower 2100). ==Evaluation Assurance Level (EAL) 5–7== require ==semiformal/formal methods==; 26-country mutual recognition ==stops at EAL4==."
       }
     ],
     skip: "PP/ST 內部細項清單、EAL1–7 每級個別名稱、認證費用($100K-$750K)與時間數字。",
