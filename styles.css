@@ -676,15 +676,12 @@ body {
   margin-bottom: 14px;
   font-size: 0.9rem;
 }
-.cram-must {
-  background: var(--primary-soft);
-  border-radius: 10px;
-  padding: 8px 12px;
-}
 .cram-skip {
   background: var(--amber-soft);
   border-radius: 10px;
   padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
 }
 .cram-qa {
   background: var(--card-alt);
@@ -716,6 +713,42 @@ body {
   border-radius: 999px;
   white-space: nowrap;
 }
+/* Cram Highlighter & Structured Q&A */
+.cram-points {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.cram-pt {
+  background: var(--bg-soft);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.92rem;
+}
+.cram-pt-lbl {
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 2px;
+  font-size: 0.88rem;
+}
+.cram-pt mark {
+  background: #fde047;
+  color: #1e293b;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 800;
+}
+body.dark .cram-pt mark {
+  background: #eab308;
+  color: #0f172a;
+}
+.cram-ex-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin: 14px 0 8px;
+  color: var(--accent);
+}
 .cram-a {
   background: var(--card);
   border: 1px solid var(--border);
@@ -723,6 +756,7 @@ body {
   padding: 10px 12px;
   font-size: 0.92rem;
   line-height: 1.6;
+  white-space: pre-line;
 }
 .cram-note {
   margin-top: 8px;

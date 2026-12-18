@@ -1,13 +1,16 @@
-// CS4394 Exam Cram Playbook: Key Points + Exclusions + Simple Full-Mark English Answers + Personal Weak Spots
+// CS4394 Mobile Study Playbook:
+// Part A per week: Teacher-highlighted key points in SIMPLE English (<mark> = highlighted keywords)
+// Part B per week: What NOT to memorize
+// Part C per week: Tutorial/Exam-style example Q&As with SHORT, EASY-TO-MEMORIZE English answers (not wordy Tutorial paragraphs!)
 
 window.PERSONAL_TRAPS = [
   "1. 🧮 加減法一定要按計算機！（120k − 30k − 25k 別心算，閉卷考試規定帶計算機！）",
   "2. 🔄 看清題目問 violate（違反嗎）還是 allowed（允許嗎），別把 Yes/No 寫反；互不包含寫 No, incomparable（拼 in-）。",
   "3. 🔗 BLP Lattice 別漏線！每對 dominates 關係都要有向上路徑（如 A→D 與同層多徽章 B→C）。",
   "4. ✍️ 拼字地雷：covert（沒 n！）、matrix、sparse、incomparable、strict、Beneficence、portability。",
-  "5. 🔐 公鑰加密 vs 數位簽章方向：Alice→Bob 保密加密用 Bob 的 PK_B（Bob 用 SK_B 解）；Asymmetric 優點＝solves key distribution；OTP＝zero reduction of search space；Certificate 用 PK_CA 驗！",
-  "6. ☁️ Google Cloud 4 層正名：Chunk ← DEK (re-encrypt data) ← KEK (re-wrap DEKs) ← KMS Master Key ← Root KMS Master Key。KEK 外洩：① Disable KEK & new KEK ② Re-wrap DEKs ③ 若 DEK 也暴露→換 DEK＋re-encrypt data。",
-  "7. 🛡️ Week 8/9 易混點：Biometrics 弱點是 Physical spoofing & Adversarial ML；Needham-Schroeder 車票裡寫 A 的名字＋S 分開加密給 K_AS/K_BS＋Kerberos；DB Log 記 Who/When/What；失敗多次後成功＝Brute-force（不是 DoS！）。",
+  "5. 🔐 公鑰加密 vs 簽章：Alice→Bob 保密用 Bob 的 PK_B 鎖（Bob 用 SK_B 解）；Asymmetric 優點＝solves key distribution；OTP＝zero reduction of search space；Certificate 用 PK_CA 驗！",
+  "6. ☁️ Google Cloud 4 層正名：Chunk ← DEK (re-encrypt data) ← KEK (re-wrap DEKs) ← KMS Master Key ← Root KMS Master Key。",
+  "7. 🛡️ Week 8/9 易混點：Biometrics 弱點是 Physical spoofing & Adversarial ML；Needham-Schroeder 車票寫 A 的名字＋Kerberos；DB Log 記 Who/When/What；多次失敗後成功＝Brute-force（不是 DoS！）。",
   "8. ⚖️ Week 11/12 精準詞：Anonymized = OUTSIDE GDPR；Pseudonymized = WITHIN GDPR；FIPS L2 = tamper-evident + role-based；L3 = tamper-resistant + identity-based；L4 = protective envelope + immediate zeroing of keys。"
 ];
 
@@ -17,33 +20,47 @@ window.CRAM_PLAYBOOK = [
     week: "Week 1",
     title: "Risk Management & Security Principles",
     icon: "🏰",
-    hasWeak: true,
-    must: "5 個名詞定義、Risk Lifecycle 3 步、SLE/ARO/ALE/Safeguard Value 算數、4 種風險策略、5 原則＋產業例子。",
+    points: [
+      {
+        label: "5 個名詞差別 (Asset / Vulnerability / Threat / Attack / Countermeasure)",
+        en: "==Asset== = thing to protect. ==Vulnerability== = system weakness. ==Threat== = danger to an asset (not just people, e.g., fire/hackers). ==Attack== = threat ==exploits a vulnerability==. ==Countermeasure== = defense/control."
+      },
+      {
+        label: "Risk Lifecycle (3 步驟)",
+        en: "1) ==Risk Identification== (find threats/weaknesses) → 2) ==Risk Assessment== (calculate loss, e.g., ALE) → 3) ==Risk Treatment== (pick a strategy)."
+      },
+      {
+        label: "ALE & Safeguard Value (帶計算機！)",
+        en: "==SLE== = Asset Value × EF. ==ALE== = SLE × ARO (times/year). ==Safeguard Value== = ALE_before − ALE_after − Cost (if ==> 0==, worth buying)."
+      },
+      {
+        label: "4 種 Risk Strategies",
+        en: "==Risk Transfer== (buy insurance) · ==Risk Mitigation== (use firewall/tech control) · ==Risk Avoidance== (stop risky activity) · ==Risk Acceptance== (tolerate small loss)."
+      },
+      {
+        label: "Security Principles + 產業例子",
+        en: "==Confidentiality== (only authorized read: ==Military==) · ==Integrity== (no unauthorized edit: ==Banks / Stock Exchange==) · ==Availability== (ready when needed: ==Online Shops==) · ==Non-repudiation== (cannot deny action: ==Signed Contract==)."
+      }
+    ],
     skip: "Ford Pinto 細節數字（$200k/人命、37/40次等）、新聞統計數字（每天 2,200 次攻擊等）。",
     qas: [
       {
         weak: true,
-        q: "Explain the difference between Vulnerability, Threat, and Attack.",
-        ans: "A vulnerability is a known weakness/flaw in a system. A threat is any potential danger to an asset (not just people—e.g., fire, malware, or hackers). An attack happens when a threat exploits a vulnerability.",
-        note: "🚨 弱項提醒：Threat 不只是「人」，火災或軟體也算；Attack 一定要寫出 exploits a vulnerability！"
+        q: "Example 1 (概念題): Explain the difference between Vulnerability, Threat, and Attack.",
+        ans: "• Vulnerability: a weakness in the system.\n• Threat: a danger that may harm an asset (e.g., fire, malware, hacker).\n• Attack: when a threat exploits a vulnerability.",
+        note: "🚨 弱項提醒：Threat 不只是「人」，火災/病毒也是；Attack 必寫 exploits a vulnerability！"
       },
       {
         weak: false,
-        q: "How to calculate SLE, ARO, ALE, and Safeguard Value (Cost-Benefit Analysis)?",
-        ans: "SLE = Asset Value × Exposure Factor (EF). ALE = SLE × ARO (expected times per year). Safeguard Value = ALE_before − ALE_after − Annual Cost of Control. If Safeguard Value > 0, it is a good financial decision.",
-        note: "🚨 弱項提醒：就算加減法也一定要按計算機！答案寫上 $ 單位！"
-      },
-      {
-        weak: false,
-        q: "Identify the 4 Risk Treatment Strategies with short examples.",
-        ans: "1) Risk Transfer: shift risk to a third party (e.g., buying cyber insurance). 2) Risk Mitigation: reduce losses with controls (e.g., deploying a firewall/WAF). 3) Risk Avoidance: stop the risky activity (e.g., disallow remote login). 4) Risk Acceptance: tolerate the risk when protection costs more than the loss.",
-        note: ""
+        q: "Example 2 (Tut 1 Q1 & Q2 同款): Office = $500,000, fire destroys 50% once every 5 years. A $20,000/yr control drops ALE to $10,000. Should we buy it?",
+        ans: "• SLE = $500,000 × 0.5 = $250,000; ARO = 1/5 = 0.2\n• ALE_before = $250,000 × 0.2 = $50,000\n• Safeguard Value = $50,000 − $10,000 − $20,000 = +$20,000 (> 0)\n• Yes, it is a good financial decision.",
+        note: "🚨 弱項提醒：加減法一定要按計算機！答案記得寫 $ 單位！"
       },
       {
         weak: true,
-        q: "Define Confidentiality, Integrity, Availability, and Non-repudiation + 1 industry/application example each.",
-        ans: "Confidentiality: only authorized entities can read data (e.g., Military / Department of Defense war plans). Integrity: data cannot be altered by unauthorized entities (e.g., Banks / Public stock exchanges). Availability: authorized users have reliable, timely access when needed (e.g., Online retailers against DoS). Non-repudiation: prevents users from denying past actions/transactions (e.g., Digitally signed contracts).",
-        note: "🚨 弱項提醒：別忘了寫出具體產業例子！不要寫 no permission people，改寫 unauthorized entities。"
+        q: "Example 3 (Study Guide 必考): Define Integrity and Non-repudiation, and give 1 industry example each.",
+        ans: "• Integrity: prevents unauthorized modification of data (e.g., Banks / Stock Exchanges).\n• Non-repudiation: prevents users from denying their actions (e.g., Digitally signed contracts).",
+        note: "🚨 弱項提醒：不要寫 no permission people，改寫 unauthorized entities，而且一定要給 1 個產業例子！"
       }
     ]
   },
@@ -52,27 +69,47 @@ window.CRAM_PLAYBOOK = [
     week: "Week 2",
     title: "Security Policies, Dominates & BLP Model",
     icon: "🕵️",
-    hasWeak: true,
-    must: "Metapolicy vs Policy、BLP 兩規則＋16 格 ACM、Dominates / Incomparable、Strong vs Weak Tranquility。",
-    skip: "Anne & Bill 抄作業故事、Eisenhower 1943 辦公室故事細節、年份 1973-75。",
+    points: [
+      {
+        label: "Metapolicy vs. Policy",
+        en: "==Metapolicy== = ==what & why== (high-level goal, e.g., CIA). ==Policy== = ==how== (specific rules/tools like BLP or firewalls)."
+      },
+      {
+        label: "Dominates (≥) & Incomparable",
+        en: "(L1, S1) ==dominates== (L2, S2) iff ==L1 ≥ L2== AND ==S1 ⊇ S2==. If neither wins both, they are ==incomparable==."
+      },
+      {
+        label: "BLP (保護 Confidentiality，資料只往上流 ⬆️)",
+        en: "==Simple Security Property==: ==No Read Up== (Subject ≥ Object to read). ==*-Property==: ==No Write Down== (Object ≥ Subject to write). Equal labels = ==RW==."
+      },
+      {
+        label: "Strong vs. Weak Tranquility",
+        en: "==Strong Tranquility==: labels ==never change==. ==Weak Tranquility==: labels can change ==only if no information leaks== (policy not violated)."
+      },
+      {
+        label: "MAC vs. DAC",
+        en: "==MAC== (like BLP): system rules that normal users ==cannot change==. ==DAC== (like OS files): owners can change permissions."
+      }
+    ],
+    skip: "Anne & Bill 抄作業故事、Eisenhower 1943 辦公室故事細節、年份 1973–75。",
     qas: [
       {
         weak: true,
-        q: "Are (H, {A, B}) and (H, {C, D}) comparable? Why?",
-        ans: "No, they are not comparable (incomparable), because neither label contains all the categories of the other label.",
-        note: "🚨 弱項提醒：問 'are they comparable?' 開頭答 No！拼字是 incomparable（in- 開頭不是 im-）！"
+        q: "Example 1 (Tut 1 Q4 同款): Compare (S, {A, B}) and (S, {C, D}). Are they comparable?",
+        ans: "• No, they are not comparable (incomparable).\n• Neither label contains all the categories of the other.",
+        note: "🚨 弱項提醒：問 comparable 時先答 No！拼字是 incomparable（in- 不是 im-）！"
       },
       {
         weak: true,
-        q: "Would raising an object's label violate BLP? And what about wiping a Top Secret disk then downgrading to Unclassified?",
-        ans: "1) Raising a label: YES, it violates Strong Tranquility (labels never change). For Simple Security / *-Property, NO violation if no subject is currently reading/writing it (if a lower subject is reading it, a 'read up' violation occurs). 2) Wiping then downgrading: NOT allowed under Strong Tranquility; ALLOWED under Weak Tranquility because all data is erased so no information leaks (policy is not violated).",
-        note: "🚨 弱項提醒：看清題目問的是 violate（違反嗎）還是 allowed（允許嗎），別寫反 Yes/No！"
+        q: "Example 2 (Tut 1 Q5 同款): Admin wipes all data on a Top Secret drive, then lowers its label to Unclassified. Allowed?",
+        ans: "• Under Strong Tranquility: No (labels can never change).\n• Under Weak Tranquility: Yes (all data is erased, so no secret leaks).",
+        note: "🚨 弱項提醒：看清題目問 allowed（允許嗎）還是 violate（違反嗎），別寫反 Yes/No！"
       },
       {
         weak: true,
-        q: "What is the Metapolicy and Policy of BLP? And when does a subject get BOTH read and write (RW)?",
-        ans: "Metapolicy of BLP: constrain information flow so it only moves upward (confidentiality). Policy of BLP: Simple Security Property ('no read up') and *-Property ('no write down'). For RW, the subject's clearance and object's label must be exactly the same.",
-        note: "🚨 弱項提醒：問 'of BLP' 時要寫出 upward flow + no read up / no write down，不能只背通用定義！"
+        q: "Example 3 (Tut 1 Q6 & Q8 同款): What is BLP's metapolicy and policy? And what if a Secret process tries to write to a Confidential file?",
+        ans: "• BLP Metapolicy: information only flows upward.\n• BLP Policy: no read up (Simple Security) and no write down (*-Property).\n• Action: Deny the write, because it violates the *-Property (no write down).",
+        note: "🚨 弱項提醒：記得先寫出 Deny the operation 再寫違反 *-Property！"
       }
     ]
   },
@@ -81,27 +118,43 @@ window.CRAM_PLAYBOOK = [
     week: "Week 3",
     title: "BLP Lattice, Covert Channels & Non-Interference",
     icon: "🤫",
-    hasWeak: true,
-    must: "BLP Lattice 畫法、Covert Storage vs Timing、Kemmerer SRM (R & M 同列)、3 應對法、Non-Interference。",
+    points: [
+      {
+        label: "BLP Lattice (向上箭頭圖)",
+        en: "Upward arrow L1 → L2 means ==L2 dominates L1== (info can flow up). ==No arrows== between incomparable pairs or transitive shortcuts."
+      },
+      {
+        label: "Covert Storage vs. Timing Channel (拼字：covert 無 n！)",
+        en: "==Storage Channel==: modifies a ==shared object attribute== (e.g., file existence/size). ==Timing Channel==: changes ==response time / CPU duration== using a clock (no stored data changed)."
+      },
+      {
+        label: "Kemmerer SRM & 3 應對方法",
+        en: "In SRM table, ==R and M in the same row== shows a potential covert channel. Fix by: 1) ==Eliminate== (deterministic fixed-timeslot scheduling), 2) ==Add noise== (delays), 3) ==Monitor== usage."
+      },
+      {
+        label: "Non-Interference (NI) Policy",
+        en: "Information flow policy (L → H) where high-level actions have ==zero effects visible to L==. Fixes ==covert channels== that BLP misses."
+      }
+    ],
     skip: "偽代碼 READ/CREATE、磁碟柱面 140/160、Meltdown/Foreshadow 細節、6 種子分類。",
     qas: [
       {
         weak: true,
-        q: "What is the difference between a Covert Storage Channel and a Covert Timing Channel? (Give 1 example each.)",
-        ans: "Covert storage channel: communicates by modifying an attribute of a shared resource (e.g., S_H toggles file existence/size or error messages for S_L to read). Covert timing channel: communicates by modulating the response time or CPU duration of a shared resource using a clock/timer without altering stored values (e.g., p varies CPU time used and q measures delay).",
-        note: "🚨 弱項提醒：拼字是 covert（沒有 n！別寫成 convert）！"
+        q: "Example 1 (Ex 2 Q1 & Q3 同款): Process H rapidly creates/deletes a shared file to signal bits to L. Which channel is this, and how is it different from a timing channel?",
+        ans: "• Covert storage channel (H modifies a shared resource attribute: file existence).\n• Difference: Storage channels change resource attributes; timing channels change response time without altering stored values.",
+        note: "🚨 弱項提醒：covert 沒有 n！"
       },
       {
         weak: false,
-        q: "Name two ways to eliminate/mitigate a timing channel, and why are covert channels hard to eliminate in large systems?",
-        ans: "Mitigations: 1) Introduce random timing noise/delays (reduces bandwidth); 2) Apply deterministic / fixed-timeslot scheduling (eliminates timing variations); 3) Monitor usage. Hard to eliminate completely because they exploit resources inherent to system architecture (e.g., CPU scheduling), making the cost prohibitive.",
+        q: "Example 2 (Ex 2 Q2 & Q4 同款): Two ways to reduce/eliminate a CPU timing channel, and why can't we eliminate all covert channels in big systems?",
+        ans: "• Ways: 1) Add random timing delays (noise); 2) Use deterministic fixed-timeslot CPU scheduling.\n• Why hard: Covert channels use built-in system resources (like CPU scheduling), so fixing all of them is too expensive.",
         note: ""
       },
       {
         weak: true,
-        q: "Why is Non-Interference (NI) considered more comprehensive than BLP regarding information leakage?",
-        ans: "BLP does not account for covert channels, whereas Non-Interference (NI) accounts for covert channels by forbidding any actions of high-level S_H from having outputs observable by low-level S_L.",
-        note: "🚨 弱項提醒：記得同時寫出 'BLP does not account for covert channels' 與 'observable by S_L'，而且畫 Lattice 要檢查每條 dominates 關係別漏邊（如 A→D, B→C）！"
+        q: "Example 3 (Ex 2 Q5 同款): Why is Non-Interference (NI) stronger than BLP?",
+        ans: "• BLP does not cover covert channels.\n• NI prevents covert channels by blocking any high-level action from having effects observable by low-level users.",
+        note: "🚨 弱項提醒：一定要寫出 covert channels 和 observable by low-level users！"
       }
     ]
   },
@@ -110,32 +163,46 @@ window.CRAM_PLAYBOOK = [
     week: "Week 4",
     title: "Biba, Lipner, Clark-Wilson, Chinese Wall & ACM",
     icon: "🎂",
-    hasWeak: true,
-    must: "Biba 3 政策、BLP+Biba 合併 ACM、Clark-Wilson (4 concerns, UDI/TP/CDI, C4, E4)、Chinese Wall (3 levels, Write 條件, Sanitization)、3 種 ACM 存法。",
+    points: [
+      {
+        label: "Biba 完整性三兄弟 (資料只能往下流 ⬇️)",
+        en: "Trust: ==Ring== (read any) > ==LWM== (read down, level drops to min) > ==Strict== (no read down). All 3 share ==No Write Up== (i(o) ≤ i(s))."
+      },
+      {
+        label: "Lipner = BLP ∩ Biba Strict (合併填表)",
+        en: "Check Confidentiality (BLP) and Integrity (Biba) ==separately==, then take the ==intersection== (both must allow)."
+      },
+      {
+        label: "Clark-Wilson (4 Concerns + UDI/TP/CDI + C4 & E4)",
+        en: "4 Concerns: ==Authentication, Auditing, Well-formed transactions, Separation of duty==. Untrusted input = ==UDI== → validated by ==TP== → becomes ==CDI==. ==C4== = TP logs to append-only CDI. ==E4== = ==certifier cannot execute TP== (stops fraud)."
+      },
+      {
+        label: "Chinese Wall (COI + 3 Levels + Write + Sanitization)",
+        en: "Prevents ==conflicts of interest (COI)==. 3 levels: ==Objects== → ==Company Dataset CD(o)== → ==COI Class==. ==Sanitization== removes company IDs so anyone can read publicly."
+      },
+      {
+        label: "3 Ways to Store an ACM (矩陣太稀疏)",
+        en: "Full ACM is ==sparse== and expensive. Use: ==ACL== (with object) · ==Capabilities== (with subject) · ==On-the-fly== (rules)."
+      }
+    ],
     skip: "Lipner 原論文 5×7 表格、C1–E4 全部逐條背、RBAC (Role mining) 與 CISS 醫療系統。",
     qas: [
       {
-        weak: false,
-        q: "How do Biba's 3 integrity policies differ when reading down, and what write rule do they share?",
-        ans: "Trust ranking: Ring (highest trust, can read any object) > Low-Water-Mark / LWM (can read down, but subject's integrity drops to min(i(s), i(o))) > Strict Integrity (lowest trust, no read down). All three share the same write rule: no write up (i(o) <= i(s)).",
-        note: ""
+        weak: true,
+        q: "Example 1 (Ex 3 Q1, Q6, Q8, Q9 同款): An external raw CSV arrives at a bank. Under Clark-Wilson, how is it handled, and what do C4 and E4 do?",
+        ans: "• Raw CSV is an Untrusted/Unconstrained Data Item (UDI); a certified Transformation Procedure (TP) validates it into a Constrained Data Item (CDI).\n• C4: TPs must record every action in an append-only audit log (CDI).\n• E4: Only the certifier can edit a TP's user list and cannot execute it (Separation of Duty, prevents fraud).",
+        note: "🚨 弱項提醒：別把 C4（寫日誌）跟驗證 UDI 搞混；E4 必寫 certifier cannot execute → prevents fraud！"
       },
       {
         weak: true,
-        q: "Clark-Wilson: List the 4 fundamental concerns, how an untrusted external CSV is handled, and explain C4 and E4.",
-        ans: "4 Concerns: Authentication, Auditing, Well-formed transactions, Separation of duty. Untrusted CSV is classified as an Unconstrained Data Item (UDI) and must be validated/transformed by a certified Transformation Procedure (TP) before becoming a Constrained Data Item (CDI). Certification rules govern transactions/data rules (e.g., C4: TPs must append info to an append-only log CDI). Enforcement rules are system-level controls (e.g., E4: only the certifier of a TP can modify its user list and cannot execute it — enforces separation of duty and prevents fraud).",
-        note: "🚨 弱項提醒：別把 C4（寫 append-only log）跟 C5（轉 UDI→CDI）搞混；E4 是 certifier 不能 execute！"
-      },
-      {
-        weak: true,
-        q: "Chinese Wall: What concern does it address, what are the 3 abstraction levels, when can a subject WRITE, and what is sanitization?",
-        ans: "Addresses commercial conflicts of interest (COI). 3 levels: Objects (files of 1 company) -> Company Dataset CD(o) -> Conflict of Interest Class (COI, competing companies). Write rule: a subject can write to o only if (1) it can read that company dataset, AND (2) it has NOT read unsanitized info from any other company dataset. Sanitization removes sensitive identifying info before public release so anyone can read it without COI.",
-        note: "🚨 弱項提醒：一定要記住寫入 2 條件（讀過別家公司就算在不同 COI 也不能寫，防木馬洩漏！）！"
+        q: "Example 2 (Tut 3 Q4 & Ex 3 Q5 同款): Consultant read Bank A and Oil Co X. Can they read Bank B? Can they write to Bank A? Why?",
+        ans: "• Read Bank B? No, same Banking COI class (unless sanitized).\n• Write to Bank A? No! To write to o, you must be able to read o AND not have read unsanitized data from any other company dataset (prevents leaking Oil Co X into Bank A).",
+        note: "🚨 弱項提醒：Chinese Wall 寫入要同時滿足「能讀這家＋沒讀過任何別家未去敏資料」！"
       },
       {
         weak: false,
-        q: "Why not store a full ACM, and what are the 3 alternatives?",
-        ans: "A full ACM is usually sparse and too expensive to store. Alternatives: Access Control Lists / ACLs (object-centric), Capabilities (subject-centric), and On-the-fly rules (compute dynamically from attributes).",
+        q: "Example 3 (Ex 3 Q10 同款): Why not store an explicit ACM, and name the 3 alternatives.",
+        ans: "• Why not: The matrix is sparse and too expensive to store.\n• 3 alternatives: ACL (object-centric), Capabilities (subject-centric), and On-the-fly (rules).",
         note: ""
       }
     ]
@@ -145,27 +212,43 @@ window.CRAM_PLAYBOOK = [
     week: "Week 5",
     title: "ORCON, TCB & Cryptography Foundations",
     icon: "🔐",
-    hasWeak: true,
-    must: "Perfect Cipher / OTP、Symmetric vs Asymmetric (n(n-1)/2 vs 2n)、Hash vs MAC vs AE（要鑰匙？保什麼？）、ORCON / TCB。",
+    points: [
+      {
+        label: "Perfect Cipher & OTP",
+        en: "Perfect cipher = ==zero reduction of the search space==. ==One-Time Pad (OTP)== XORs plaintext with an equal-length random key ==used once==, so every plaintext stays equally possible."
+      },
+      {
+        label: "Symmetric vs. Asymmetric",
+        en: "==Symmetric== (same key, n(n-1)/2 P2P keys): ==very fast==, needs secret key exchange. ==Asymmetric== (PK/SK, 2n keys): slower, ==solves the key distribution problem==."
+      },
+      {
+        label: "Hash vs. MAC vs. AE (要鑰匙？保什麼？)",
+        en: "==Hash== (==NO key==): ==Integrity==. ==MAC== (secret key): ==Authentication + Integrity==. ==AE== (secret key, e.g. AES-GCM): ==Confidentiality + Integrity==."
+      },
+      {
+        label: "ORCON & TCB (Ex 4 Q1–Q3)",
+        en: "==ORCON== controls sharing after data is released (enforced by DRM). ==TCB== = hardware/firmware/software enforcing policy (keep small). ==Reference Monitor== mediates all access and cannot be bypassed."
+      }
+    ],
     skip: "Cryptanalysis 攻擊分類、Protection Ring 0–3 細節、DRM 6 要素細名、AES 歷史與 KDF 公式。",
     qas: [
       {
         weak: true,
-        q: "Why is the One-Time Pad (OTP) a perfect cipher?",
-        ans: "A perfect cipher gives zero reduction of the search space even when the attacker sees the ciphertext and knows the algorithm. OTP XORs plaintext with a truly random key of equal length used only once, so every possible plaintext could produce that ciphertext under a plausible key.",
-        note: "🚨 弱項提醒：千萬別寫 'takes much time'（那是 Strong encryption）！必寫 'zero reduction of the search space'！"
+        q: "Example 1 (Study Guide): What is a perfect cipher, and why is OTP one?",
+        ans: "• A perfect cipher gives zero reduction of the search space from knowing the ciphertext and algorithm.\n• OTP uses a random key as long as the message, XORed once—every plaintext is still equally likely.",
+        note: "🚨 弱項提醒：千萬別寫 'takes a lot of time'！必寫 zero reduction of the search space！"
       },
       {
         weak: true,
-        q: "Advantage of Symmetric vs Asymmetric, and how Alice & Bob exchange confidential messages using PK/SK?",
-        ans: "Symmetric (KE=KD) is much faster, but needs prior secret key exchange and n(n-1)/2 P2P keys. Asymmetric (PK/SK, 2n keys) is slower, yet solves the key distribution problem (no prior secret key exchange needed). To send confidentially: Alice encrypts with Bob's public key (PK_B), and Bob decrypts with Bob's private key (SK_B). For Bob->Alice: encrypt with PK_A, decrypt with SK_A.",
-        note: "🚨 弱項提醒：寄秘密信要用「收件人」的公鑰 PK_B 鎖，千萬別寫成 SK_A！Asymmetric 優點是解決 key distribution，不是更快！"
+        q: "Example 2 (Ex 4 Q4 & Q6 同款): Main advantage of asymmetric encryption, and how do Alice and Bob send secret messages?",
+        ans: "• Advantage: solves the key distribution problem (no prior secret key needed).\n• Alice → Bob: encrypt with Bob's public key (PK_B); Bob decrypts with Bob's private key (SK_B).\n• Bob → Alice: encrypt with Alice's public key (PK_A); Alice decrypts with SK_A.",
+        note: "🚨 弱項提醒：寄秘密信要用「收件人」的 PK 鎖，千萬別寫成 SK_A！"
       },
       {
         weak: true,
-        q: "Compare Hash, MAC, and Authenticated Encryption (AE): keys required, security principles, and 3 hash qualities.",
-        ans: "Hash: NO key; protects Integrity; 3 qualities = Preimage resistance, Weak collision resistance, Strong collision resistance (e.g., SHA-256). MAC: requires shared secret key; provides Authentication + Integrity (e.g., HMAC). AE: requires shared secret key; provides Confidentiality + Integrity (e.g., AES-GCM).",
-        note: "🚨 弱項提醒：Hash 的 3 個性質（Preimage, Weak collision, Strong collision）一定要會拼！"
+        q: "Example 3 (Ex 4 Q7, Q9, Q10 同款): Which functions require a key? What are the 3 hash qualities, and what do MAC vs AE provide?",
+        ans: "• Key required: Encryption, MAC, Digital Signature require keys; Hash requires NO key.\n• Hash qualities: Preimage resistance, Weak collision resistance, Strong collision resistance (Integrity).\n• MAC = Authentication + Integrity; AE = Confidentiality + Integrity.",
+        note: "🚨 弱項提醒：Hash 的三個性質名稱要背熟！"
       }
     ]
   },
@@ -174,27 +257,37 @@ window.CRAM_PLAYBOOK = [
     week: "Week 6",
     title: "Digital Signatures, PKI & Google Cloud Key Hierarchy",
     icon: "🪆",
-    hasWeak: true,
-    must: "Digital Signatures、PKI/CA/Chain of Trust、Google Cloud 4 層密鑰＋DEK/KEK 外洩急救。",
+    points: [
+      {
+        label: "Digital Signatures (簽名不加密原文！)",
+        en: "Sign with sender's ==SK==, verify with sender's ==PK==. Gives ==Authenticity, Integrity, Non-repudiation== (NOT confidentiality)."
+      },
+      {
+        label: "PKI, Certificates & Chain of Trust",
+        en: "==Certificate== binds ==identity to public key==, signed by a ==CA== (verify using ==CA's PK==). ==Chain of Trust== links certs up to a trusted ==Root CA==."
+      },
+      {
+        label: "Google Cloud 4-Tier Key Hierarchy",
+        en: "Chunks ← ==DEK== (AES-256-GCM) ← ==KEK== (KMS) ← ==KMS Master Key== (Root KMS) ← ==Root KMS Master Key== (RAM P2P)."
+      },
+      {
+        label: "Why Hierarchical + Per-Chunk DEKs?",
+        en: "1) ==Data isolation (minimize blast radius)==; 2) ==Easy key rotation== (re-wrap DEKs, not big data); 3) ==Scalability==."
+      }
+    ],
     skip: "X.509 證書 11 個欄位清單、90 天/20 版本/<20 位員工/gossiping 細節。",
     qas: [
       {
         weak: true,
-        q: "How does Bob verify Alice's Digital Signature vs. Alice's Certificate? What if the message is modified, or if Intermediate CA C in A→B→C→X is compromised?",
-        ans: "Digital signature: Bob verifies using Alice's public key (PK_A); if modified, verification fails because its cryptographic hash changes and no longer matches the decrypted signature. Certificate: binds an identity to a public key; Bob verifies Alice's certificate using the CA's public key (PK_CA). In chain A->B->C->X, if C is compromised, certificates from C and X can no longer be trusted.",
-        note: "🚨 弱項提醒：驗 Alice 的「簽章」用 PK_A，驗 Alice 的「證書」用 PK_CA！C 外洩會影響 C 和 X！"
+        q: "Example 1 (Ex 5 Q1 & Q4 & TBL 同款): How does Bob verify (a) Alice's signature (and what if M changes?), (b) Alice's certificate, and (c) what happens if C in A→B→C→X is compromised?",
+        ans: "• (a) Signature: Verify with Alice's PK_A. If M changes, its hash changes and no longer matches the signature, so verification fails.\n• (b) Certificate: Verify with the CA's public key (PK_CA).\n• (c) Chain A→B→C→X: Certificates for both C and X can no longer be trusted.",
+        note: "🚨 弱項提醒：驗 Alice 的簽章用 PK_A，驗 Alice 的證書用 PK_CA！"
       },
       {
         weak: true,
-        q: "Describe Google Cloud's 4-tier encryption key hierarchy and why separate DEKs per chunk are used.",
-        ans: "Data chunks <- encrypted by unique DEK (AES-256-GCM) <- wrapped by KEK (in Google KMS) <- wrapped by KMS Master Key (in Root KMS) <- wrapped by Root KMS Master Key (RAM P2P distributor). Benefits: data isolation / limits the blast radius of a compromise, simplifies key rotation (re-wrap DEKs instead of re-encrypting chunks), and improves scalability.",
-        note: "🚨 弱項提醒：第 3、4 層名字是 KMS Master Key 和 Root KMS Master Key；好處必寫 minimize blast radius！"
-      },
-      {
-        weak: true,
-        q: "What actions must be taken if (a) DEKs are compromised, or (b) a KEK is compromised?",
-        ans: "(a) DEK compromised: generate new DEKs, re-encrypt affected existing data chunks with the new DEKs, and retire old DEKs. (b) KEK compromised: 1) Disable the compromised KEK and generate a new KEK; 2) Re-wrap all DEKs using the new KEK; 3) If any DEKs were exposed, replace those DEKs and re-encrypt the affected data.",
-        note: "🚨 弱項提醒：KEK 被偷要先 Disable KEK（不是 disable DEK），KEK 對 DEK 用 re-wrap，DEK 對資料才是 re-encrypt！"
+        q: "Example 2 (Ex 5 Q10 & Q11 同款): What should an admin do if (a) DEKs are compromised, or (b) a KEK is compromised?",
+        ans: "• (a) DEK compromised: make new DEKs, re-encrypt affected data chunks, and retire old DEKs.\n• (b) KEK compromised: 1) Disable old KEK and make a new KEK; 2) Re-wrap all DEKs with the new KEK; 3) If any DEKs were exposed, replace them and re-encrypt affected data.",
+        note: "🚨 弱項提醒：KEK 掉了要先 Disable 舊 KEK（不是 DEK）；KEK 包 DEK 用 re-wrap，DEK 鎖資料才是 re-encrypt！"
       }
     ]
   },
@@ -203,27 +296,43 @@ window.CRAM_PLAYBOOK = [
     week: "Week 8",
     title: "Authentication, Needham-Schroeder & DoS / SYN Flood",
     icon: "🛂",
-    hasWeak: true,
-    must: "ID vs Auth + 5 要素、Biometrics 弱點、Needham-Schroeder 4 步＋Kerberos、Gresty、SYN Flood＋防禦、Speak-Up。",
+    points: [
+      {
+        label: "Identification vs. Authentication & Weak Passwords",
+        en: "==Identification== = claiming an ID (username). ==Authentication== = proving it (password/MFA). Weak passwords have ==low entropy==."
+      },
+      {
+        label: "Biometrics Weaknesses",
+        en: "Can be fooled by ==Physical spoofing== (special glasses) and ==Adversarial machine learning==. Fix using ==MFA / multimodal biometrics==."
+      },
+      {
+        label: "Needham-Schroeder + MIT Kerberos",
+        en: "Symmetric protocol (no PKI) using server ==S== to share session key ==K_AB==. ==T_S & L== prevent ==replay attacks==. Extended into ==MIT Kerberos== (corporate networks / Active Directory)."
+      },
+      {
+        label: "DoS / Gresty / SYN Flood / Speak-Up",
+        en: "Gresty: ==Consumer== (MITM) vs ==Producer== (flood). ==SYN flood== leaves ==half-open== TCP connections without ACKs. ==Speak-Up== tells good users to send MORE traffic to beat maxed-out bots."
+      }
+    ],
     skip: "RockYou/PIN 統計數字、Kerberos 語法 user@REALM、queue 預設 8 條等數字。",
     qas: [
       {
         weak: true,
-        q: "Distinguish Identification vs Authentication. Name two biometric vulnerabilities and one property of weak passwords.",
-        ans: "Identification only claims an identity (e.g., entering a username); authentication verifies the claim is true (e.g., password). Biometric vulnerabilities: 1) Physical spoofing (e.g., wearing special glasses to fool face recognition); 2) Adversarial machine learning (subtle perturbations causing misclassification). Solved by MFA. Weak passwords have low entropy.",
-        note: "🚨 弱項提醒：問 biometric vulnerabilities 時不要寫成 voice/fingerprint！必寫 Physical spoofing + Adversarial ML；弱密碼必寫 low entropy！"
+        q: "Example 1 (Ex 6 Q7 & Q11 同款): Name 2 ways biometric systems can be compromised, and 1 property of weak passwords.",
+        ans: "• Biometrics: 1) Physical spoofing (e.g., glasses fooling face recognition); 2) Adversarial ML (tiny input changes tricking the model).\n• Weak passwords: Low entropy (easy to guess).",
+        note: "🚨 弱項提醒：問弱點不要答 voice / fingerprint！必寫 Physical spoofing 和 Adversarial ML！"
       },
       {
         weak: true,
-        q: "Needham-Schroeder: Write the 4 messages, explain why S encrypts separately, role of T_S & L, and relation to MIT Kerberos.",
-        ans: "1) A->S: A, B; 2) S->A: {T_S, L, K_AB, B, {T_S, L, K_AB, A}_K_BS}_K_AS; 3) A->B: {T_S, L, K_AB, A}_K_BS, {A, T_A}_K_AB; 4) B->A: {T_A+1}_K_AB. S encrypts separately because A and B share different secret keys (K_AS, K_BS) with S and must not learn each other's key. T_S & L limit ticket lifetime to prevent replay attacks. MIT Kerberos extends Needham-Schroeder and is widely deployed in corporate networks (e.g., Microsoft Active Directory).",
-        note: "🚨 弱項提醒：第 3 步給 B 的車票裡面是 A 的名字；要會解釋「分開加密」與「Kerberos 延伸自它、用於企業 Active Directory」！"
+        q: "Example 2 (Ex 6 Q8, Q10 & Tut 4 Q10 同款): Write Needham-Schroeder's 4 messages, why S encrypts separately, role of T_S & L, and link to Kerberos.",
+        ans: "• 1) A→S: A, B\n• 2) S→A: {T_S, L, K_AB, B, {T_S, L, K_AB, A}_K_BS}_K_AS\n• 3) A→B: {T_S, L, K_AB, A}_K_BS, {A, T_A}_K_AB\n• 4) B→A: {T_A + 1}_K_AB\n• Why separate: A and B have different keys (K_AS, K_BS) with S and must not learn each other's key.\n• T_S & L: limit key lifetime to block replay attacks. MIT Kerberos extends this for corporate networks (Active Directory).",
+        note: "🚨 弱項提醒：第 3 步車票裡是 A 的名字；要會寫為什麼「分開加密」跟提到 Kerberos！"
       },
       {
         weak: true,
-        q: "Explain Gresty's framework, TCP SYN Flooding (+ why larger queue fails), and Speak-Up (why counter-intuitive + limitation).",
-        ans: "Gresty: Consumer problem = MITM disrupting traffic; Producer problem = flooding requests to overwhelm the server. SYN flood: attacker sends spoofed SYNs; server sends SYN/ACKs and holds half-open connections without ACKs until queue fills. Larger queue fails long-term because attackers fill it too while wasting RAM. Speak-Up asks legitimate clients to send MORE traffic to crowd out maxed-out bots (counter-intuitive because normal defense reduces traffic). Limitation: increases congestion / fails if attackers have spare bandwidth.",
-        note: "🚨 弱項提醒：Speak-Up 一定要明確回答「為什麼反直覺」，寫出 normal defense reduces traffic！"
+        q: "Example 3 (Ex 6 Q3, Q6 & Tut 4 Q4 同款): Why does increasing SYN queue fail long-term? And why is Speak-Up counter-intuitive (+ 1 limitation)?",
+        ans: "• Larger queue: Attackers just send more SYNs to fill it too, wasting server memory.\n• Speak-Up: Asks good clients to send more traffic to crowd out maxed-out bots. It is counter-intuitive because we normally reduce traffic during overload.\n• Limitation: Adds network congestion, or fails if bots still have spare bandwidth.",
+        note: "🚨 弱項提醒：記得明確回答為什麼反直覺（normally reduce traffic, Speak-Up increases it）！"
       }
     ]
   },
@@ -232,27 +341,39 @@ window.CRAM_PLAYBOOK = [
     week: "Week 9",
     title: "Firewalls, IDS/IPS & Auditing/Logging",
     icon: "🦉",
-    hasWeak: true,
-    must: "5 種 Firewall＋限制、Facebook Outage (BGP/SPOF)、IDS vs IPS、False Neg/Pos、Base-Rate 概念、Logging/Auditing/Policy。",
+    points: [
+      {
+        label: "Firewalls (5 機制 + 限制)",
+        en: "1) ==Port blocks== (IP/port) · 2) ==Stateful== (tracks connections) · 3) ==Ingress filtering== (checks source IP) · 4) ==Application gateway== (checks HTTP/app payload) · 5) ==Logging== (spots port scans). Fails on allowed ports (HTTPS) and insiders."
+      },
+      {
+        label: "IDS vs. IPS & Errors",
+        en: "==IDS== = ==reactive== (alerts after start). ==IPS== = ==proactive== (blocks traffic). ==False Negative== (missed attack) is ==WORSE== than ==False Positive== (false alarm). ==Base-rate fallacy==: rare attacks cause most alerts to be false."
+      },
+      {
+        label: "Logging, Auditing, Policy & 3 Components",
+        en: "==Logging== records events (==Who, When, What==); ==Auditing== analyzes them. ==Security Policy== defines permitted vs. prohibited actions. ==Logger== records → ==Analyzer== spots anomalies → ==Notifier== alerts ==admins==."
+      }
+    ],
     skip: "Base-Rate Fallacy 數學計算、Windows 5 種 Event Log 細節、Audit Browser 工具細名。",
     qas: [
       {
         weak: false,
-        q: "Give 2 firewall limitations, and distinguish packet filter vs stateful filter vs application-level gateway (+ port scan).",
-        ans: "Limitations: 1) Cannot filter threats inside allowed traffic (e.g., HTTPS malware); 2) Limited protection against insider attacks. Packet filter checks IP/port/protocol only; Stateful filter also tracks connection state; Application-level gateway inspects application-layer content (e.g., HTTP requests). Repeated attempts to different ports indicate a port scan mapping open services.",
+        q: "Example 1 (Tut 4 Q1, Q2 & Ex 7 Q2 同款): Give 2 firewall limitations, and why is an application-level gateway better than a packet filter?",
+        ans: "• Limitations: 1) Cannot catch malware inside allowed protocols (like HTTPS); 2) Weak against insider attacks.\n• App gateway vs packet filter: Packet filter checks only IP/port/protocol; application gateway inspects application-layer data (e.g., blocking bad HTTP requests).",
         note: ""
       },
       {
         weak: true,
-        q: "Compare IDS vs IPS (and why both struggle with DoS), False Positive vs False Negative (with examples), and Base-Rate Fallacy.",
-        ans: "IDS is reactive (alerts after attack starts); IPS is proactive (blocks malicious traffic). Both struggle with DoS floods because packets look legitimate except volume. False positive: harmless action flagged as attack (e.g., forgetful user mistyping password). False negative (WORSE): genuine attack undetected (e.g., zero-day ransomware). Base-rate fallacy: since real attacks are very rare, most raised IDS alarms are false positives.",
-        note: "🚨 弱項提醒：題目如果叫你舉例，False Positive / False Negative 一定要各寫 1 個具體例子！"
+        q: "Example 2 (Tut 4 Q5 & Ex 7 Q7 同款): Explain False Positive vs False Negative with 1 example each (which is worse?), and why IDS struggles with DoS floods.",
+        ans: "• False Positive: safe traffic flagged as an attack (e.g., user mistypes password rapidly).\n• False Negative (WORSE): real attack missed (e.g., new zero-day ransomware not in signature DB).\n• DoS struggle: flood packets look normal; only the traffic volume is abnormal.",
+        note: "🚨 弱項提醒：記得幫 False Positive 和 False Negative 各背 1 個簡短例子！"
       },
       {
         weak: true,
-        q: "Explain Logging vs Auditing, Security Policy role, Logger/Analyzer/Notifier, Log Integrity, 3 DB log fields, and repeated failed logins followed by success.",
-        ans: "Logging records events; Auditing analyzes logs. Security policy defines what is permitted and prohibited (telling us what to log and what counts as a violation). Logger records, Analyzer detects patterns, Notifier alerts admins (and may reconfigure rules). Editable logs let attackers hide traces. DB logs need: User ID (Who), Timestamp (When), Activity performed (What). Repeated failed logins then success = Brute-force / password-guessing attack.",
-        note: "🚨 弱項提醒：DB 調查記 Who / When / What；連續登入失敗後成功＝Brute-force（千萬別再寫成 DoS！）！"
+        q: "Example 3 (Ex 7 Q8, Q9, Q10 同款): Role of Security Policy in auditing? What 3 items should DB logs record? And what do repeated failed logins followed by a success mean?",
+        ans: "• Policy role: Defines what is allowed vs. forbidden, so auditing knows what to log and what counts as a violation.\n• 3 DB log items: User ID (Who), Timestamp (When), Activity performed (What).\n• Repeated failed logins then success: Brute-force / password-guessing attack.",
+        note: "🚨 弱項提醒：DB 日誌記 Who / When / What；連續失敗後登入成功＝Brute-force（千萬別寫成 DoS！）！"
       }
     ]
   },
@@ -261,27 +382,43 @@ window.CRAM_PLAYBOOK = [
     week: "Week 11",
     title: "Ethics, Responsible Disclosure, Cybercrime & GDPR vs PDPO",
     icon: "⚖️",
-    hasWeak: true,
-    must: "Belmont 3 原則、Honeypot 兩難、Responsible Disclosure 7 步、Cybercrime 3 類、Anon vs Pseud、HK ETO、GDPR vs PDPO 4 維度。",
+    points: [
+      {
+        label: "Belmont 3 原則 & Honeypot",
+        en: "==Respect for Persons== (consent) · ==Beneficence== (do no harm; max benefit/min risk) · ==Distributive Justice== (fair selection). ==Honeypot== dilemma: blocking all traffic is safe but makes it useless."
+      },
+      {
+        label: "Responsible Disclosure 7 步驟 & Cybercrime 3 類",
+        en: "7 steps: ==Latent flaw → Discovery → Notification → Validation → Resolution → Release → Follow-up==. Crime: ==Specific== (target: DDoS), ==Assisted== (tool: online Ponzi), ==Incidental== (records: PC)."
+      },
+      {
+        label: "Anon vs. Pseud & HK ETO",
+        en: "==Anonymization== = permanent removal (stronger, ==OUTSIDE GDPR==). ==Pseudonymization== = replaceable ID (==WITHIN GDPR==). Valid HK ETO signature: ==within validity + Recognized CA + not revoked/suspended==."
+      },
+      {
+        label: "GDPR (嚴格全強制) vs. PDPO (多為建議)",
+        en: "GDPR = mandatory ==Accountability (DPO/DPIA)==, mandatory ==Consent== upfront, mandatory ==Breach notice==, rights = ==erasure & portability==. PDPO = recommended accountability, consent only for ==new purpose==, no mandatory breach notice, ==access/correction + marketing opt-out only==."
+      }
+    ],
     skip: "California CCPA、IEEE/ACM 原文、GDPR/PDPO 生效年月日、Certification/Cross-border 細項。",
     qas: [
       {
+        weak: true,
+        q: "Example 1 (Tut 5 Q1 & Q3 同款): Compare Anonymization vs Pseudonymization under GDPR, and can we trust an expired certificate with a valid signature?",
+        ans: "• Anonymization removes all identifiers permanently (stronger privacy, OUTSIDE GDPR scope).\n• Pseudonymization replaces IDs so re-identification is still possible (WITHIN GDPR scope).\n• Expired certificate: No! Even if the signature math is valid, it is outside its validity period and must not be trusted.",
+        note: "🚨 弱項提醒：一定要寫出 OUTSIDE GDPR scope 與 WITHIN GDPR scope！"
+      },
+      {
+        weak: true,
+        q: "Example 2 (Week 11 必考對比): Compare EU GDPR vs HK PDPO on Consent, Breach Notification, and Data Subject Rights.",
+        ans: "• Consent: GDPR requires clear consent upfront; PDPO only requires consent when using data for a new purpose.\n• Breach Notification: GDPR makes reporting mandatory; PDPO has no mandatory rule (recommended only).\n• Rights: GDPR grants erasure ('right to be forgotten') and data portability; PDPO has neither—only data access, correction, and direct-marketing opt-out.",
+        note: "🚨 弱項提醒：PDPO 的 Rights 別只寫 no，要寫出有 access/correction 與 direct-marketing opt-out！"
+      },
+      {
         weak: false,
-        q: "Name the 3 Belmont Report principles, Honeypot ethical dilemma, 7 steps of Responsible Disclosure, and 3 Cybercrime categories.",
-        ans: "Belmont: Respect for Persons (autonomy & consent), Beneficence (do no harm; maximize benefits, minimize risks), Distributive Justice (fair selection). Honeypot: blocking all traffic is safe but makes it useless. 7 steps: Latent flaw -> Discovery -> Notification -> Validation -> Resolution -> Release -> Follow-up. Cybercrime: Computer-specific (target: DDoS), Computer-assisted (tool: online Ponzi), Computer-incidental (records: dealer's PC).",
+        q: "Example 3 (Tut 5 Q2 & TBL Task 1 同款): Name 2 Belmont principles, and classify DDoS, online-messaging Ponzi scheme, and a dealer keeping records on a PC.",
+        ans: "• Belmont: Respect for Persons (informed consent) and Beneficence (maximize benefits, minimize harm).\n• Cybercrime: DDoS = Computer-specific; Online Ponzi = Computer-assisted; Dealer's PC records = Computer-incidental.",
         note: ""
-      },
-      {
-        weak: true,
-        q: "Difference between Anonymization and Pseudonymization (stronger privacy + GDPR scope), and why an expired certificate cannot be trusted under HK ETO?",
-        ans: "Anonymization permanently removes all identifiers (stronger privacy; falls OUTSIDE GDPR scope). Pseudonymization replaces names with IDs that can still be re-identified with extra info (STILL WITHIN GDPR scope). Under HK ETO, an expired certificate must NOT be trusted even with a valid signature: a valid digital signature must be (1) within validity period, (2) issued by a Recognized CA, and (3) not revoked/suspended.",
-        note: "🚨 弱項提醒：一定要寫 Anonymization = OUTSIDE GDPR scope，Pseudonymization = WITHIN GDPR scope！"
-      },
-      {
-        weak: true,
-        q: "Compare EU GDPR vs. HK PDPO on Accountability, Consent, Breach Notification, and Data Subject Rights.",
-        ans: "Accountability: GDPR mandatory (DPO, DPIA) vs PDPO recommended only. Consent: GDPR mandatory upfront vs PDPO not required initially, only express consent for a new purpose. Breach: GDPR mandatory (regulator + high-risk users) vs PDPO no mandatory requirement (recommended). Rights: GDPR gives erasure ('right to be forgotten'), portability, and objection vs PDPO has NO erasure/portability (only data access, correction, and direct-marketing opt-out).",
-        note: "🚨 弱項提醒：PDPO 權利別只寫 'no'，要寫出有 access/correction + opt-out of direct marketing！拼字：portability, purpose。"
       }
     ]
   },
@@ -290,21 +427,33 @@ window.CRAM_PLAYBOOK = [
     week: "Week 12",
     title: "Certification: FIPS 140-2 & Common Criteria",
     icon: "🏆",
-    hasWeak: true,
-    must: "FIPS 140-2 4 等級、Producer vs Consumer、PP vs ST、EAL5–7 要求與互認止步於 EAL4、CC 證書意義。",
+    points: [
+      {
+        label: "FIPS 140-2 (背這 4 組關鍵字!)",
+        en: "L1 = approved algo. L2 = ==tamper-evident== + ==role-based auth== (EAL2+). L3 = ==tamper-resistant== + ==identity-based auth== (EAL3). L4 = ==protective envelope== + ==immediate zeroing of keys== + environmental protection (EAL4+)."
+      },
+      {
+        label: "CC Certificate & Producer vs. Consumer",
+        en: "CC cert = ==good-faith evaluation== of claims (NOT guaranteed 100% secure). ==Producer== = evaluates & issues certs; ==Consumer== = accepts certs (does not issue)."
+      },
+      {
+        label: "PP vs. ST & EAL5–EAL7 Cutoff",
+        en: "==PP== = generic checklist for a ==product category== (firewalls). ==ST== = vendor doc for a ==specific product/TOE== (Cisco Firepower 2100). ==EAL5–7== require ==semiformal/formal methods==; 26-country mutual recognition ==stops at EAL4==."
+      }
+    ],
     skip: "PP/ST 內部細項清單、EAL1–7 每級個別名稱、認證費用($100K-$750K)與時間數字。",
     qas: [
       {
         weak: false,
-        q: "Does a CC certificate guarantee security? What is the difference between PP vs ST, Producer vs Consumer, and EAL5–7 vs EAL1–4?",
-        ans: "No—a CC certificate only confirms proper evaluation in a good-faith effort to verify vendor claims (not absolute security or suitability). PP = generic checklist for a product category (e.g., firewalls); ST = specific vendor doc for one product/TOE (e.g., Cisco Firepower 2100). Producer = country that evaluates & issues certificates; Consumer = country that accepts them. EAL5–EAL7 require semiformal or formal (mathematical) methods; mutual recognition across 26 countries stops at EAL4 (US only accepts NSA for EAL5+).",
+        q: "Example 1 (Tut 6 Q1, Q2, Q3, Q5 同款): Does a CC cert guarantee security? Distinguish PP vs ST, Producer vs Consumer, and what is extra for EAL5+.",
+        ans: "• Guarantee? No—just a good-faith proper evaluation of vendor claims.\n• PP vs ST: PP is for a product category (e.g., firewalls); ST is for one specific product (e.g., Cisco Firepower 2100).\n• Producer issues certs; Consumer only accepts them.\n• EAL5+: requires semiformal/formal mathematical methods, and international mutual recognition stops at EAL4.",
         note: ""
       },
       {
         weak: true,
-        q: "FIPS 140-2: What are the main differences between Level 2 and Level 3, and how does Level 4 protect keys against tampering?",
-        ans: "Level 2 requires tamper-evident physical protection (seals/locks) and role-based authentication (EAL2+ OS). Level 3 adds stronger tamper-resistance and identity-based authentication (EAL3 OS). Level 4 requires a complete protective envelope that detects unauthorized physical access and performs immediate zeroing (erasing) of cryptographic keys, plus environmental attack protection (EAL4+ OS).",
-        note: "🚨 弱項提醒：務必背準這幾組英文詞：tamper-evident + role-based (L2)、tamper-resistant + identity-based (L3)、protective envelope + immediate zeroing of keys (L4)！"
+        q: "Example 2 (Tut 6 Q4 同款): Main differences between FIPS 140-2 Level 2 and Level 3, and how does Level 4 protect keys?",
+        ans: "• Level 2 vs 3: Level 2 uses tamper-evident seals and role-based auth; Level 3 adds tamper-resistance and identity-based auth.\n• Level 4: Uses a complete protective envelope that detects tampering and immediately zeros (erases) all cryptographic keys (plus environmental protection).",
+        note: "🚨 弱項提醒：務必背這幾組英文詞：tamper-evident + role-based (L2)、tamper-resistant + identity-based (L3)、protective envelope + immediate zeroing of keys (L4)！"
       }
     ]
   }

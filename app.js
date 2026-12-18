@@ -635,7 +635,11 @@
     `;
   }
 
-  // CRAM PLAYBOOK VIEW (Mobile-friendly all 10 weeks + weak spots)
+  function fmtHighlight(s) {
+    return esc(s).replace(/==([^=]+)==/g, "<mark>$1</mark>");
+  }
+
+  // CRAM PLAYBOOK VIEW (Mobile-friendly all 10 weeks + highlighted points + short Q&As)
   function renderCram() {
     const blurCls = state.selfTest ? "blurred" : "";
     const weakCount = window.CRAM_PLAYBOOK.reduce((acc, w) => acc + w.qas.filter(q => q.weak).length, 0);
@@ -644,13 +648,13 @@
     return `
       <section class="section-card">
         <div class="section-head">
-          <h3>🎯 考前終極簡單英文急救包（10 課重點＋題目＋簡答）</h3>
+          <h3>🎯 考前劃重點＋簡單英文好背範本（10 課全包！）</h3>
           <span class="chip red">📅 ${esc(window.EXAM_META.date)} · 閉卷帶計算機！</span>
         </div>
         <div class="step-pills">
-          <button class="step-btn ${!state.cramOnlyWeak ? "active" : ""}" onclick="setCramFilter(false)">📚 全部 10 課重點＋簡答 (${totalQas} 題)</button>
-          <button class="step-btn ${state.cramOnlyWeak ? "active" : ""}" onclick="setCramFilter(true)">🚨 只看我的弱項救命題 (${weakCount} 題)</button>
-          <button class="step-btn" onclick="toggleSelfTest()">${state.selfTest ? "👁️ 顯示全部英文答案" : "🙈 遮住英文答案自測（點答案偷看）"}</button>
+          <button class="step-btn ${!state.cramOnlyWeak ? "active" : ""}" onclick="setCramFilter(false)">📚 全部 10 課重點＋題目 (${totalQas} 題)</button>
+          <button class="step-btn ${state.cramOnlyWeak ? "active" : ""}" onclick="setCramFilter(true)">🚨 只看我的弱項題 (${weakCount} 題)</button>
+          <button class="step-btn" onclick="toggleSelfTest()">${state.selfTest ? "👁️ 顯示全部簡答" : "🙈 遮住簡答自測（點卡片偷看）"}</button>
         </div>
         <div class="step-pills">
           ${window.CRAM_PLAYBOOK.map(w => `<a class="pill" style="text-decoration:none;" href="#cram-${w.id}">${w.icon} ${w.week}</a>`).join("")}
@@ -673,10 +677,16 @@
               <h3>${w.icon} ${esc(w.week)} — ${esc(w.title)}</h3>
               <button class="btn" onclick="goView('${w.id}')">📖 看圖解故事課</button>
             </div>
-            <div class="cram-meta">
-              <div class="cram-must"><b>✅ 必背重點：</b>${esc(w.must)}</div>
-              <div class="cram-skip"><b>❌ 不用背：</b>${esc(w.skip)}</div>
+            <div class="cram-points">
+              ${w.points.map(p => `
+                <div class="cram-pt">
+                  <div class="cram-pt-lbl">✨ ${esc(p.label)}</div>
+                  <div>${fmtHighlight(p.en)}</div>
+                </div>
+              `).join("")}
             </div>
+            <div class="cram-skip"><b>❌ 不用背：</b>${esc(w.skip)}</div>
+            <div class="cram-ex-title">📝 題目例子（簡化版，好背拿滿分！）</div>
             ${qas.map(item => `
               <div class="cram-qa ${item.weak ? "is-weak" : ""}">
                 <div class="cram-q">
@@ -684,7 +694,7 @@
                   ${item.weak ? '<span class="weak-badge">🚨 你的弱項</span>' : ""}
                 </div>
                 <div class="cram-a ${blurCls}" onclick="this.classList.remove('blurred')" title="點擊揭曉">
-                  <b style="color:var(--green);">✍️ Simple English Answer:</b><br/>
+                  <b style="color:var(--green);">✍️ 好背英文回答：</b>
                   ${esc(item.ans)}
                 </div>
                 ${item.note ? `<div class="cram-note">${esc(item.note)}</div>` : ""}
