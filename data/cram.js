@@ -80,7 +80,7 @@ window.CRAM_PLAYBOOK = [
       },
       {
         label: "Bell-LaPadula (BLP) (保護 Confidentiality，資料只往上流 ⬆️)",
-        en: "==Simple Security Property==: ==No Read Up== (Subject ≥ Object to read). ==*-Property==: ==No Write Down== (Object ≥ Subject to write). Equal labels = ==RW==."
+        en: "Subjects have ==Clearances==; Objects have ==Sensitivity Labels==. ==Simple Security Property==: ==No Read Up== (Subject ≥ Object). ==*-Property==: ==No Write Down== (Object ≥ Subject). Equal = ==RW==; Incomparable = ==N/A==."
       },
       {
         label: "Strong vs. Weak Tranquility",
@@ -166,19 +166,19 @@ window.CRAM_PLAYBOOK = [
     points: [
       {
         label: "Biba 完整性三兄弟 (資料只能往下流 ⬇️)",
-        en: "Trust: ==Ring== (read any) > ==Low-Water Mark (LWM)== (read down, level drops to min) > ==Strict== (no read down). All 3 share ==No Write Up== (i(o) ≤ i(s))."
+        en: "Trust: ==Ring== (read any) > ==Low-Water Mark (LWM)== (read down, level drops to min) > ==Strict== (==Simple Integrity Property==: no read down). All 3 follow ==Integrity *-Property: No Write Up== (i(o) ≤ i(s))."
       },
       {
         label: "Lipner = BLP ∩ Biba Strict (合併填表)",
-        en: "Check Confidentiality (Bell-LaPadula / BLP) and Integrity (Biba) ==separately==, then take the ==intersection== (both must allow)."
+        en: "Check Confidentiality (Bell-LaPadula / BLP) and Integrity (Biba Strict) ==separately==, then take the ==intersection== (both must allow)."
       },
       {
-        label: "Clark-Wilson (4 Concerns + UDI/TP/CDI + C4 & E4)",
-        en: "4 Concerns: ==Authentication, Auditing, Well-formed transactions, Separation of duty==. Untrusted input = ==Unconstrained Data Item (UDI)== → validated by ==Transformation Procedure (TP)== → becomes ==Constrained Data Item (CDI)==. ==C4== = TP logs to append-only CDI. ==E4== = ==certifier cannot execute TP== (stops fraud)."
+        label: "Clark-Wilson (4 Concerns + Rules + UDI/TP/CDI/IVP + C4/E4)",
+        en: "4 Concerns: ==Authentication, Auditing, Well-formed transactions, Separation of duty==. ==Certification (C1–C5)== = app checks; ==Enforcement (E1–E4)== = OS controls. Untrusted ==Unconstrained Data Item (UDI)== → checked by ==Transformation Procedure (TP)== → ==Constrained Data Item (CDI)== (verified by ==Integrity Verification Procedure, IVP==). ==C4== = append-only log; ==E4== = ==certifier cannot execute TP==."
       },
       {
-        label: "Chinese Wall (COI + 3 Levels + Write + Sanitization)",
-        en: "Prevents ==conflicts of interest (COI)==. 3 levels: ==Objects== → ==Company Dataset CD(o)== → ==COI Class==. ==Sanitization== removes company IDs so anyone can read publicly."
+        label: "Chinese Wall (COI + Read/Write 規則 + Sanitization)",
+        en: "Prevents ==conflicts of interest (COI)== across ==Objects → Company Dataset CD(o) → COI Class==. ==Read (Simple Security)==: only same company or untouched COI class. ==Write (*-Property)==: must be allowed to read AND have ==not read unsanitized data== from any other company. ==Sanitization== removes company IDs so anyone can read."
       },
       {
         label: "3 Ways to Store an Access Control Matrix (ACM) (矩陣太稀疏)",
@@ -223,7 +223,7 @@ window.CRAM_PLAYBOOK = [
       },
       {
         label: "Hash vs. MAC vs. AE (要鑰匙？保什麼？)",
-        en: "==Hash== (==NO key==): ==Integrity==. ==Message Authentication Code (MAC)== (secret key): ==Authentication + Integrity==. ==Authenticated Encryption (AE)== (secret key, e.g., AES-GCM): ==Confidentiality + Integrity==."
+        en: "==Hash== (==NO key==): ==Integrity== (==Preimage, Weak collision, Strong collision resistance==). ==Message Authentication Code (MAC)== (secret key): ==Authentication + Integrity==. ==Authenticated Encryption (AE)== (secret key, e.g., AES-GCM): ==Confidentiality + Integrity==."
       },
       {
         label: "ORCON & TCB (Ex 4 Q1–Q3)",
@@ -298,20 +298,24 @@ window.CRAM_PLAYBOOK = [
     icon: "🛂",
     points: [
       {
-        label: "Identification vs. Authentication & Weak Passwords",
-        en: "==Identification== = claiming an ID (username). ==Authentication== = proving it (password / Multi-Factor Authentication, MFA). Weak passwords have ==low entropy==."
+        label: "Identification vs. Authentication + 5 Factors & Password Managers",
+        en: "==Identification== = claiming an ID (username). ==Authentication== = proving it. 5 Human Factors: ==something you know, have, are, do, where you are==. Weak passwords = ==low entropy==. ==Password Manager==: pro = easy strong passwords; con = must protect 1 ==master password==."
       },
       {
         label: "Biometrics Weaknesses",
-        en: "Can be fooled by ==Physical spoofing== (special glasses) and ==Adversarial machine learning==. Fix using ==MFA / multimodal biometrics==."
+        en: "Fingerprints, iris, face, voice, keystroke dynamics can be fooled by ==Physical spoofing== (special glasses) and ==Adversarial machine learning==. Fix using ==Multi-Factor Authentication (MFA) / multimodal biometrics==."
       },
       {
-        label: "Needham-Schroeder + MIT Kerberos",
-        en: "Symmetric protocol (no PKI) using server ==S== to share session key ==K_AB==. ==T_S & L== prevent ==replay attacks==. Extended into ==MIT Kerberos== (corporate networks / Active Directory)."
+        label: "Needham-Schroeder (4 Messages) + Nonces + MIT Kerberos",
+        en: "Symmetric protocol (no PKI): 1) ==A→S: A, B== → 2) ==S→A: ticket + K_AB== → 3) ==A→B: ticket + {A, T_A}_K_AB== → 4) ==B→A: {T_A+1}_K_AB==. ==T_S, L & Nonces== stop ==replay & reflection attacks==. Extended into ==MIT Kerberos== (corporate networks / Active Directory)."
       },
       {
-        label: "Denial of Service (DoS) / Gresty / SYN Flood / Speak-Up",
-        en: "Gresty: ==Consumer== (Man-in-the-Middle / MITM) vs ==Producer== (flood). ==SYN flood== leaves ==half-open== TCP connections without ACKs. ==Speak-Up== tells good users to send MORE traffic to beat maxed-out bots."
+        label: "DoS / Gresty's 2 Types & TCP SYN Flooding (3-Way Handshake + 2 步驟)",
+        en: "Gresty: ==Consumer== (Man-in-the-Middle / MITM) vs ==Producer== (flood). TCP 3-way handshake: 1) Client ==SYN== → 2) Server allocates internal queue & sends ==SYN/ACK== (==half-open== until timeout) → 3) Client ==ACK==. ==SYN Flood== spoofs return IPs so ACKs never arrive, filling the server queue."
+      },
+      {
+        label: "SYN Flood & DDoS Countermeasures (4 招比較 + Speak-Up)",
+        en: "1) ==Increase queue size== (wasted RAM, still fills) · 2) ==Shorten timeout== (drops slow real users) · 3) ==Ingress filtering== (drops spoofed IPs, fails vs real-IP botnets) · 4) ==Modify algorithm / Stateless SYN-ACK== (no queue state until ACK). ==Speak-Up== asks good clients to send MORE traffic to crowd out maxed-out bots."
       }
     ],
     skip: "RockYou/PIN 統計數字、Kerberos 語法 user@REALM、queue 預設 8 條等數字。",
@@ -330,8 +334,8 @@ window.CRAM_PLAYBOOK = [
       },
       {
         weak: true,
-        q: "Example 3 (Ex 6 Q3, Q6 & Tut 4 Q4 同款): Why does increasing SYN queue fail long-term? And why is Speak-Up counter-intuitive (+ 1 limitation)?",
-        ans: "• Larger queue: Attackers just send more SYNs to fill it too, wasting server memory.\n• Speak-Up: Asks good clients to send more traffic to crowd out maxed-out bots. It is counter-intuitive because we normally reduce traffic during overload.\n• Limitation: Adds network congestion, or fails if bots still have spare bandwidth.",
+        q: "Example 3 (Ex 6 Q3, Q4, Q6 & Tut 4 Q4 同款): How does SYN Flooding exploit the TCP 3-way handshake, why does increasing the queue fail, and why is Speak-Up counter-intuitive?",
+        ans: "• SYN Flood: Client sends SYN → server allocates queue space and replies SYN/ACK (half-open) → attacker never sends ACK (spoofed IP), filling the queue.\n• Larger queue: Attackers just send more SYNs to fill it too, wasting server memory.\n• Speak-Up: Asks good clients to send more traffic to crowd out maxed-out bots (counter-intuitive because normal overload defense reduces traffic).\n• Limitation: Adds network congestion, or fails if attackers have spare bandwidth.",
         note: "🚨 弱項提醒：記得明確回答為什麼反直覺（normally reduce traffic, Speak-Up increases it）！"
       }
     ]
@@ -343,16 +347,16 @@ window.CRAM_PLAYBOOK = [
     icon: "🦉",
     points: [
       {
-        label: "Firewalls (5 機制 + 限制)",
-        en: "1) ==Port blocks== (IP/port) · 2) ==Stateful== (tracks connections) · 3) ==Ingress filtering== (checks source IP) · 4) ==Application gateway== (checks HTTP/app payload) · 5) ==Logging== (spots port scans). Fails on allowed ports (HTTPS) and insiders."
+        label: "Firewalls (分層過濾 5 機制 + 限制)",
+        en: "Layer 3/4: 1) ==Port blocks== (IP/port) · 2) ==Stateful TCP/UDP== (tracks connection state) · 3) ==Ingress filtering== (checks source IP range). Layer 7: 4) ==Application-level gateway== (checks HTTP/app content). 5) ==Logging== (spots port scans). Fails on allowed ports (HTTPS) & insiders."
       },
       {
-        label: "IDS vs. IPS & Errors",
-        en: "==Intrusion Detection System (IDS)== = ==reactive== (alerts after attack starts). ==Intrusion Prevention System (IPS)== = ==proactive== (blocks traffic). ==False Negative== (missed attack) is ==WORSE== than ==False Positive== (false alarm). ==Base-rate fallacy==: rare attacks cause most alerts to be false."
+        label: "IDS vs. IPS, Errors & Accuracy vs. Precision",
+        en: "==Intrusion Detection System (IDS)== = ==reactive== (alerts after start). ==Intrusion Prevention System (IPS)== = ==proactive== (blocks traffic). ==False Negative== (missed attack) is ==WORSE== than ==False Positive== (false alarm). ==Base-rate fallacy==: rare attacks mean low ==Precision== (many alerts are false alarms even at high ==Accuracy==)."
       },
       {
-        label: "Logging, Auditing, Policy & 3 Components",
-        en: "==Logging== records events (==Who, When, What==); ==Auditing== analyzes them. ==Security Policy== defines permitted vs. prohibited actions. ==Logger== records → ==Analyzer== spots anomalies → ==Notifier== alerts ==admins==."
+        label: "Logging, Auditing, Security Policy & Log Types",
+        en: "==Logging== records events (==System, Network, Application, Database: Who, When, What==) — logs must ==NOT be editable by users==. ==Auditing== analyzes logs. ==Security Policy== defines allowed vs. forbidden actions. ==Logger== records → ==Analyzer== spots patterns → ==Notifier== alerts ==admins==."
       }
     ],
     skip: "Base-Rate Fallacy 數學計算、Windows 5 種 Event Log 細節、Audit Browser 工具細名。",
@@ -384,8 +388,8 @@ window.CRAM_PLAYBOOK = [
     icon: "⚖️",
     points: [
       {
-        label: "Belmont 3 原則 & Honeypot",
-        en: "==Respect for Persons== (consent) · ==Beneficence== (do no harm; max benefit/min risk) · ==Distributive Justice== (fair selection). ==Honeypot== dilemma: blocking all traffic is safe but makes it useless."
+        label: "Belmont 3 原則 & Honeypot Ethics",
+        en: "==Respect for Persons== (consent) · ==Beneficence== (do no harm; max benefit/min risk) · ==Distributive Justice== (fair selection). ==Honeypot== = decoy trap to monitor attackers; blocking all outbound traffic avoids harm to others but makes it useless."
       },
       {
         label: "Responsible Disclosure 7 步驟 & Cybercrime 3 類",
@@ -393,7 +397,7 @@ window.CRAM_PLAYBOOK = [
       },
       {
         label: "Anonymization vs. Pseudonymization & HK ETO",
-        en: "==Anonymization== = permanent removal (stronger, ==OUTSIDE GDPR==). ==Pseudonymization== = replaceable ID (==WITHIN GDPR==). Valid ==HK Electronic Transactions Ordinance (ETO)== signature: ==within validity + Recognized CA + not revoked/suspended==."
+        en: "==Anonymization== = permanent removal (stronger, ==OUTSIDE GDPR==). ==Pseudonymization== = replaceable ID (==WITHIN GDPR==). ==HK Electronic Transactions Ordinance (HK ETO)== gives digital records/signatures the ==same legal status as paper== when ==within validity + Recognized CA + not revoked/suspended==."
       },
       {
         label: "EU GDPR vs. HK PDPO (嚴格全強制 vs. 多為建議)",
