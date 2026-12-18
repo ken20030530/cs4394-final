@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS4394 小學生秒懂資安小教室 — 考前英文必背＋互動圖解</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🦉</div>
+        <div>
+          <h1>CS4394 資安小學生教室</h1>
+          <small>小學生秒懂故事 × Dr. Bruno 官方考點 × 考場英文原名＆例子</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn accent" id="btn-cram" onclick="goView('cram')">🎯 考前急救＆弱項</button>
+        <button class="btn" id="btn-home" onclick="goView('home')">🏠 1分鐘總地圖</button>
+        <button class="btn" id="btn-flash" onclick="goView('flashcards')">🃏 英文閃卡</button>
+        <button class="btn" id="btn-quizmode" onclick="toggleSelfTest()">🙈 遮住英文：關</button>
+        <button class="btn" id="btn-theme" onclick="toggleTheme()">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="week-nav-wrap">
+    <div class="week-nav" id="week-nav"></div>
+  </nav>
+
+  <main class="container" id="app"></main>
+
+  <script src="data/lessons.js"></script>
+  <script src="data/cram.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
