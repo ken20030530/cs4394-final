@@ -639,7 +639,7 @@
     return esc(s).replace(/==([^=]+)==/g, "<mark>$1</mark>");
   }
 
-  // CRAM PLAYBOOK VIEW (Mobile-friendly all 10 weeks + highlighted points + short Q&As)
+  // CRAM PLAYBOOK VIEW (3-Step Final Sprint: Remember -> Simple Comparisons -> Exam English + Q&As)
   function renderCram() {
     const blurCls = state.selfTest ? "blurred" : "";
     const weakCount = window.CRAM_PLAYBOOK.reduce((acc, w) => acc + w.qas.filter(q => q.weak).length, 0);
@@ -648,13 +648,16 @@
     return `
       <section class="section-card">
         <div class="section-head">
-          <h3>🎯 考前劃重點＋簡單英文好背範本（10 課全包！）</h3>
+          <h3>🎯 最後衝刺三步驟：要記什麼 → 簡單對比 → 考場怎麼寫</h3>
           <span class="chip red">📅 ${esc(window.EXAM_META.date)} · 閉卷帶計算機！</span>
         </div>
+        <div style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">
+          💡 <b>最後溫書用法：</b>開啟「🙈 遮住考場英文」→ 先看每課 <b>① 你要記什麼</b> 自己想一輪 → 再打開 <b>② 簡單對比</b> 跟 <b>③ 考場怎麼寫</b> 對答案！
+        </div>
         <div class="step-pills">
-          <button class="step-btn ${!state.cramOnlyWeak ? "active" : ""}" onclick="setCramFilter(false)">📚 全部 10 課重點＋題目 (${totalQas} 題)</button>
+          <button class="step-btn ${!state.cramOnlyWeak ? "active" : ""}" onclick="setCramFilter(false)">📚 全部 10 課衝刺 (${totalQas} 題)</button>
           <button class="step-btn ${state.cramOnlyWeak ? "active" : ""}" onclick="setCramFilter(true)">🚨 只看我的弱項題 (${weakCount} 題)</button>
-          <button class="step-btn" onclick="toggleSelfTest()">${state.selfTest ? "👁️ 顯示全部簡答" : "🙈 遮住簡答自測（點卡片偷看）"}</button>
+          <button class="step-btn" onclick="toggleSelfTest()">${state.selfTest ? "👁️ 顯示全部考場英文" : "🙈 遮住考場英文自測（點卡片偷看）"}</button>
         </div>
         <div class="step-pills">
           ${window.CRAM_PLAYBOOK.map(w => `<a class="pill" style="text-decoration:none;" href="#cram-${w.id}">${w.icon} ${w.week}</a>`).join("")}
@@ -662,7 +665,7 @@
       </section>
 
       <section class="trap-banner">
-        <h3>🚨 你的個人專屬 8 大考場避雷針（考前 5 分鐘必看！）</h3>
+        <h3>🚨 你的個人專屬 7 大考場避雷針（出門前必看！）</h3>
         <ul class="trap-list">
           ${window.PERSONAL_TRAPS.map(t => `<li>${esc(t)}</li>`).join("")}
         </ul>
@@ -677,15 +680,44 @@
               <h3>${w.icon} ${esc(w.week)} — ${esc(w.title)}</h3>
               <button class="btn" onclick="goView('${w.id}')">📖 看圖解故事課</button>
             </div>
-            <div class="cram-points">
-              ${w.points.map(p => `
-                <div class="cram-pt">
-                  <div class="cram-pt-lbl">✨ ${esc(p.label)}</div>
-                  <div>${fmtHighlight(p.en)}</div>
+
+            <div class="cram-step-box">
+              <div class="cram-step-title">① 這課你要記什麼？（先自己在腦海想一次！）</div>
+              <ol class="cram-recall-list">
+                ${w.mustRemember.map(m => `<li>${esc(m)}</li>`).join("")}
+              </ol>
+            </div>
+
+            <div class="cram-compares">
+              ${w.compares.map(cmp => `
+                <div class="cram-cmp-card">
+                  <div class="cram-cmp-title">${esc(cmp.title)}</div>
+                  <div class="cram-cmp-rows">
+                    ${cmp.rows.map(r => `
+                      <div class="cram-cmp-row">
+                        <div class="cram-cmp-k">${esc(r.k)}</div>
+                        <div class="cram-cmp-v">${fmtHighlight(r.v)}</div>
+                      </div>
+                    `).join("")}
+                  </div>
                 </div>
               `).join("")}
             </div>
+
+            <div class="cram-exam-box">
+              <div class="cram-step-title" style="color:var(--green);">✍️ ③ 考場怎麼寫（簡單英文必背句）</div>
+              <div class="cram-points" style="margin-bottom:0;">
+                ${w.examLines.map(x => `
+                  <div class="cram-pt ${blurCls}" onclick="this.classList.remove('blurred')" title="點擊顯示">
+                    <div class="cram-pt-lbl">${esc(x.label)}</div>
+                    <div>${fmtHighlight(x.en)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
             <div class="cram-skip"><b>❌ 不用背：</b>${esc(w.skip)}</div>
+
             <div class="cram-ex-title">📝 題目例子（簡化版，好背拿滿分！）</div>
             ${qas.map(item => `
               <div class="cram-qa ${item.weak ? "is-weak" : ""}">
